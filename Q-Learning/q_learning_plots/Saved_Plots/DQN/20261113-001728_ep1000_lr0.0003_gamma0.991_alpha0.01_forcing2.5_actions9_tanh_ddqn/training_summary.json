@@ -1,0 +1,18 @@
+{
+  "run_directory": "/Users/riverscalareso/Desktop/Python/Q-Learning/q_learning_plots/Saved_Plots/DQN/20261113-001728_ep1000_lr0.0003_gamma0.991_alpha0.01_forcing2.5_actions9_tanh_ddqn",
+  "hidden_layers": [
+    2,
+    2
+  ],
+  "episodes": 1000,
+  "training_lyapunov_times": 5.0,
+  "gradient_steps": 551001,
+  "first_100_mean_reward": -0.5223691137618879,
+  "last_100_mean_reward": -0.5059885046314592,
+  "first_100_finite_mean_loss": 0.00891115998512486,
+  "last_100_finite_mean_loss": 1.161476481003397e-05,
+  "first_evaluation_mean_reward": -0.5018655967483474,
+  "last_evaluation_mean_reward": -0.4130194547418898,
+  "final_negative_lobe_occupancy": 58.40126811594203,
+  "plot_count": 23
+}

@@ -1,0 +1,68 @@
+{
+  "evaluation_interval": {
+    "before": 10,
+    "after": 50
+  },
+  "training_plot_samples": {
+    "before": 5,
+    "after": 10
+  },
+  "attractor_initial_states_per_lobe": {
+    "before": 4,
+    "after": 50
+  },
+  "training_lyapunov_times": {
+    "before": 5.0,
+    "after": 20.0
+  },
+  "evaluation_lyapunov_times": {
+    "before": 5.0,
+    "after": 20.0
+  },
+  "discount_factor": {
+    "before": 0.991,
+    "after": 0.9995
+  },
+  "potential_shaping_weight": {
+    "before": 0.005,
+    "after": 0.0
+  },
+  "hidden_layers": {
+    "before": [
+      2,
+      2
+    ],
+    "after": [
+      8,
+      8
+    ]
+  },
+  "reward_scale": {
+    "before": 1.0,
+    "after": 100.0
+  },
+  "train_frequency": {
+    "before": 1,
+    "after": 4
+  },
+  "bootstrap_time_limits": {
+    "before": false,
+    "after": true
+  },
+  "replay_buffer_size": {
+    "before": 60000,
+    "after": 200000
+  },
+  "minimum_replay_size": {
+    "before": 1000,
+    "after": 10000
+  },
+  "target_update_interval": {
+    "before": 1000,
+    "after": 2000
+  },
+  "epsilon_decay_steps": {
+    "before": 40000,
+    "after": 800000
+  }
+}

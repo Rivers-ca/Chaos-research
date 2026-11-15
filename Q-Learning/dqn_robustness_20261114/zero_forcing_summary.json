@@ -1,0 +1,24 @@
+{
+  "ic_count": 100,
+  "mean_fraction": 0.49301177536231877,
+  "median_fraction": 0.4988677536231884,
+  "std_fraction": 0.10074628763178095,
+  "min_fraction": 0.2441123188405797,
+  "max_fraction": 0.761322463768116,
+  "ics_at_least_51_percent": 42,
+  "ics_at_least_70_percent": 2,
+  "mean_initial_negative_fraction": 0.4824365942028986,
+  "mean_initial_positive_fraction": 0.503586956521739,
+  "mean_signed_forcing": 0.0,
+  "mean_absolute_forcing": 0.0,
+  "rms_forcing": 0.0,
+  "forcing_distribution": {
+    "0.0": 220800
+  },
+  "divergence_count": 0,
+  "horizon_steps": 2208,
+  "all_trials_full_horizon": true,
+  "runtime_seconds": 5.667751875007525,
+  "source_run": null,
+  "minimum_distance_to_training_ic": 0.8057187239391856
+}

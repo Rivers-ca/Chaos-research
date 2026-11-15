@@ -83,6 +83,9 @@ class DeepExperimentDefaults:
     hidden_layers: Tuple[int, int] = (2, 2)
     activation: str = "tanh"
     network_learning_rate: float = 0.0003
+    reward_scale: float = 1.0
+    train_frequency: int = 1
+    bootstrap_time_limits: bool = False
     batch_size: int = 128
     replay_buffer_size: int = 200_000
     minimum_replay_size: int = 10_000
@@ -96,7 +99,7 @@ class DeepExperimentDefaults:
     def __post_init__(self) -> None:
         positive_integers = (
             "episodes", "eval_episodes", "evaluation_interval", "print_every",
-            "training_plot_samples", "action_bins", "batch_size",
+            "training_plot_samples", "action_bins", "batch_size", "train_frequency",
             "replay_buffer_size", "minimum_replay_size", "target_update_interval",
             "epsilon_decay_steps", "attractor_initial_states_per_lobe",
             "attractor_burn_in_steps", "attractor_sample_spacing",
@@ -131,7 +134,7 @@ class DeepExperimentDefaults:
         finite_values = (
             self.action_low, self.action_high, self.u_ref, self.discount_factor,
             self.control_cost, self.potential_shaping_weight,
-            self.network_learning_rate, self.gradient_clip_norm,
+            self.network_learning_rate, self.gradient_clip_norm, self.reward_scale,
             self.epsilon_start, self.epsilon_end,
             self.training_lyapunov_times, self.evaluation_lyapunov_times,
         )
@@ -147,6 +150,8 @@ class DeepExperimentDefaults:
             raise ValueError("cost and shaping weights must be nonnegative")
         if self.network_learning_rate <= 0.0 or self.gradient_clip_norm <= 0.0:
             raise ValueError("learning rate and gradient clip norm must be positive")
+        if self.reward_scale <= 0.0:
+            raise ValueError("reward_scale must be positive")
         if not 0.0 <= self.epsilon_end <= self.epsilon_start <= 1.0:
             raise ValueError("require 0 <= epsilon_end <= epsilon_start <= 1")
         bounds = np.asarray(self.state_bounds, dtype=np.float64)
@@ -315,6 +320,7 @@ class DoubleDQNAgent:
         self.rng = np.random.default_rng(settings.exploration_seed)
         self.global_step = 0
         self.gradient_steps = 0
+        self.last_target_update_step = 0
 
     @property
     def epsilon(self) -> float:
@@ -378,6 +384,8 @@ class DoubleDQNAgent:
         self.global_step += 1
 
     def train_step(self) -> Optional[Dict[str, float]]:
+        if self.global_step % self.settings.train_frequency:
+            return None
         if len(self.replay) < max(self.settings.minimum_replay_size, self.settings.batch_size):
             return None
         states, actions, rewards, next_states, dones = self.replay.sample(
@@ -396,7 +404,9 @@ class DoubleDQNAgent:
             next_online = self.online_network(next_states_t)
             next_actions = self._preferred_argmax(next_online).unsqueeze(1)
             next_target = self.target_network(next_states_t).gather(1, next_actions).squeeze(1)
-            targets = rewards_t + self.settings.discount_factor * (1.0 - dones_t) * next_target
+            # Scale only optimizer targets. Replay and reported returns retain
+            # the physical reward units so evaluation remains comparable.
+            targets = self.settings.reward_scale * rewards_t + self.settings.discount_factor * (1.0 - dones_t) * next_target
 
         loss = F.smooth_l1_loss(predicted, targets)
         self.optimizer.zero_grad(set_to_none=True)
@@ -406,8 +416,9 @@ class DoubleDQNAgent:
         )
         self.optimizer.step()
         self.gradient_steps += 1
-        if self.global_step % self.settings.target_update_interval == 0:
+        if self.global_step - self.last_target_update_step >= self.settings.target_update_interval:
             self.target_network.load_state_dict(self.online_network.state_dict())
+            self.last_target_update_step = self.global_step
         return {
             "loss": float(loss.detach().cpu()),
             "mean_q": float(predicted_all.detach().mean().cpu()),
@@ -423,6 +434,7 @@ class DoubleDQNAgent:
             "optimizer_state": _optimizer_to_cpu(self.optimizer.state_dict()),
             "global_step": self.global_step,
             "gradient_steps": self.gradient_steps,
+            "last_target_update_step": self.last_target_update_step,
             "epsilon": self.epsilon,
             "agent_rng_state": copy.deepcopy(self.rng.bit_generator.state),
             "replay_rng_state": copy.deepcopy(self.replay.rng.bit_generator.state),
@@ -443,6 +455,10 @@ class DoubleDQNAgent:
         _move_optimizer(self.optimizer, self.device)
         self.global_step = int(checkpoint["global_step"])
         self.gradient_steps = int(checkpoint["gradient_steps"])
+        self.last_target_update_step = int(checkpoint.get(
+            "last_target_update_step",
+            self.global_step // self.settings.target_update_interval * self.settings.target_update_interval,
+        ))
         self.rng.bit_generator.state = copy.deepcopy(checkpoint["agent_rng_state"])
         self.replay.rng.bit_generator.state = copy.deepcopy(checkpoint["replay_rng_state"])
         random.setstate(checkpoint["python_rng_state"])
@@ -516,6 +532,13 @@ def _evaluation_metrics(evaluation: Mapping[str, Any], u_ref: float, runtime: fl
     }
 
 
+def _bootstrap_terminal(done: bool, info: Mapping[str, bool], settings: DeepExperimentDefaults) -> bool:
+    """For a continuing controller, a time limit resets data collection only."""
+    if settings.bootstrap_time_limits and info.get("horizon_reached", False) and not info.get("diverged", False):
+        return False
+    return bool(done)
+
+
 def evaluate_deep_q_learning(
     env: qlearning.LorenzEnvEuler,
     agent: DoubleDQNAgent,
@@ -552,7 +575,7 @@ def evaluate_deep_q_learning(
             next_state, environment_reward, done, info = env.step(action)
             reward = qlearning.potential_shaped_reward(
                 environment_reward, state, next_state, agent.settings.discount_factor,
-                env.potential_shaping_weight, done=done,
+                env.potential_shaping_weight, done=_bootstrap_terminal(done, info, agent.settings),
             )
             steps += 1
             total_reward += reward
@@ -592,7 +615,10 @@ def evaluate_deep_q_learning(
     return result
 
 
-def checkpoint_is_eligible(metrics: Mapping[str, Any], required_successes: int = 21) -> bool:
+def checkpoint_is_eligible(metrics: Mapping[str, Any], required_successes: Optional[int] = None) -> bool:
+    if required_successes is None:
+        trials = metrics.get("episode_negative_lobe_percentages")
+        required_successes = len(trials) // 2 + 1 if trials is not None else 21
     return bool(
         metrics["divergence_count"] == 0
         and metrics["successful_trial_count"] >= required_successes
@@ -672,9 +698,9 @@ def run_deep_q_learning(
             next_state, environment_reward, done, info = training_env.step(action)
             reward = qlearning.potential_shaped_reward(
                 environment_reward, state, next_state, settings.discount_factor,
-                training_env.potential_shaping_weight, done=done,
+                training_env.potential_shaping_weight, done=_bootstrap_terminal(done, info, settings),
             )
-            agent.observe(state, action, reward, next_state, done)
+            agent.observe(state, action, reward, next_state, _bootstrap_terminal(done, info, settings))
             training_stats = agent.train_step()
             if training_stats is not None:
                 history["losses"].append(training_stats["loss"])
@@ -1061,12 +1087,16 @@ def plot_deep_q_learning(run: Mapping[str, Any], output_directory: Union[str, Pa
     finish(fig, "training_rewards.png")
 
     fig, ax = plt.subplots(figsize=(9, 4.5))
-    ax.plot(episodes, history["episode_mean_losses"], linewidth=1)
+    ax.plot(episodes, history["episode_mean_losses"], linewidth=1, alpha=0.35, label="Episode mean")
+    loss_trend, _ = _rolling_finite_statistics(history["episode_mean_losses"])
+    ax.plot(episodes, loss_trend, linewidth=2, label="100-episode rolling mean")
     losses = np.asarray(history["episode_mean_losses"], dtype=float)
     finite_losses = losses[np.isfinite(losses)]
     if finite_losses.size and np.all(finite_losses > 0.0):
         ax.set_yscale("log")
     ax.set(xlabel="Episode", ylabel="Mean Huber loss", title="Double DQN training loss")
+    ax.grid(alpha=0.25)
+    ax.legend()
     finish(fig, "training_loss.png")
 
     fig, ax = plt.subplots(figsize=(9, 4.5))
@@ -1094,7 +1124,7 @@ def plot_deep_q_learning(run: Mapping[str, Any], output_directory: Union[str, Pa
 
     fig, axes = plt.subplots(2, 2, figsize=(11, 7))
     axes[0, 0].plot(checkpoint_episodes, [item["successful_trial_count"] for item in summaries], marker="o")
-    axes[0, 0].axhline(21, color="black", linestyle="--", linewidth=1)
+    axes[0, 0].axhline(len(evaluation["episode_rewards"]) // 2 + 1, color="black", linestyle="--", linewidth=1)
     axes[0, 0].set(ylabel="Successful trials", title="Checkpoint success")
     axes[0, 1].plot(checkpoint_episodes, [item["aggregate_negative_lobe_occupancy"] for item in summaries], marker="o")
     axes[0, 1].set(ylabel="Negative-lobe occupancy (%)", title="Aggregate occupancy")

@@ -1,0 +1,28 @@
+{
+  "ic_count": 100,
+  "mean_fraction": 0.5395018115942029,
+  "median_fraction": 0.5323822463768115,
+  "std_fraction": 0.09477336026725208,
+  "min_fraction": 0.30570652173913043,
+  "max_fraction": 0.8460144927536232,
+  "ics_at_least_51_percent": 60,
+  "ics_at_least_70_percent": 5,
+  "mean_initial_negative_fraction": 0.5281702898550724,
+  "mean_initial_positive_fraction": 0.5508333333333334,
+  "mean_signed_forcing": -1.637010303442029,
+  "mean_absolute_forcing": 2.2132501132246376,
+  "rms_forcing": 2.274361979907254,
+  "forcing_distribution": {
+    "-2.5": 168937,
+    "-1.875": 1454,
+    "0.625": 656,
+    "1.25": 48128,
+    "1.875": 1625
+  },
+  "divergence_count": 0,
+  "horizon_steps": 2208,
+  "all_trials_full_horizon": true,
+  "runtime_seconds": 30.53201741608791,
+  "source_run": "/Users/riverscalareso/Desktop/Python/Q-Learning/q_learning_plots/Saved_Plots/DQN/20261113-001728_ep1000_lr0.0003_gamma0.991_alpha0.01_forcing2.5_actions9_tanh_ddqn/deep_q_learning_run.pkl.gz",
+  "minimum_distance_to_training_ic": 0.8057187239391856
+}

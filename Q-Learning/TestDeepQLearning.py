@@ -153,6 +153,55 @@ class DeepQLearningTests(unittest.TestCase):
         self.assertIsNotNone(stats)
         self.assertAlmostEqual(stats["loss"], 0.5, places=5)
 
+    def test_reward_scale_affects_targets_and_preserves_replay_units(self) -> None:
+        settings = tiny_settings(batch_size=1, minimum_replay_size=1, reward_scale=10.0)
+        agent = deep.DoubleDQNAgent(settings, torch.device("cpu"))
+        for parameter in agent.online_network.parameters():
+            parameter.data.zero_()
+        state = np.array([0., 1., 1.05])
+        agent.observe(state, 0, .2, state, True)
+        stats = agent.train_step()
+        self.assertAlmostEqual(stats["loss"], 1.5, places=5)
+        self.assertAlmostEqual(float(agent.replay.rewards[0]), .2, places=6)
+        with self.assertRaises(ValueError):
+            tiny_settings(reward_scale=0)
+
+    def test_sparse_training_still_updates_target_when_interval_is_crossed(self) -> None:
+        settings = tiny_settings(batch_size=1, minimum_replay_size=1, train_frequency=2, target_update_interval=3)
+        agent = deep.DoubleDQNAgent(settings, torch.device("cpu"))
+        state = np.array([0., 1., 1.05])
+        for step in range(1, 5):
+            agent.observe(state, 0, 1., state, True)
+            stats = agent.train_step()
+            self.assertEqual(stats is None, step % 2 == 1)
+        self.assertEqual(agent.gradient_steps, 2)
+        self.assertEqual(agent.last_target_update_step, 4)
+        for online, target in zip(agent.online_network.parameters(), agent.target_network.parameters()):
+            torch.testing.assert_close(online, target)
+        restored = deep.restore_agent(agent.checkpoint(1), settings)
+        self.assertEqual(restored.last_target_update_step, 4)
+
+    def test_time_limit_bootstrapping_preserves_true_divergence_terminals(self) -> None:
+        settings = tiny_settings(bootstrap_time_limits=True)
+        self.assertFalse(deep._bootstrap_terminal(True, {"horizon_reached": True}, settings))
+        self.assertTrue(deep._bootstrap_terminal(True, {"horizon_reached": True, "diverged": True}, settings))
+        self.assertTrue(deep._bootstrap_terminal(True, {"diverged": True}, settings))
+        self.assertTrue(deep._bootstrap_terminal(True, {"horizon_reached": True}, tiny_settings()))
+
+    def test_training_replay_bootstraps_at_optional_time_limit(self) -> None:
+        original = deep.DoubleDQNAgent.observe
+        recorded = []
+        def capture(agent, state, action, reward, next_state, done):
+            recorded.append(done)
+            original(agent, state, action, reward, next_state, done)
+        settings = tiny_settings(
+            episodes=1, training_lyapunov_times=qlearning.steps_to_lyapunov_times(1),
+            eval_max_steps=1, bootstrap_time_limits=True,
+        )
+        with patch.object(deep.DoubleDQNAgent, "observe", new=capture):
+            deep.run_deep_q_learning(settings)
+        self.assertEqual(recorded, [False])
+
     def test_replay_waits_for_a_complete_batch(self) -> None:
         settings = tiny_settings(batch_size=8, minimum_replay_size=1)
         agent = deep.DoubleDQNAgent(settings, torch.device("cpu"))
@@ -225,6 +274,14 @@ class DeepQLearningTests(unittest.TestCase):
         self.assertFalse(deep.checkpoint_is_eligible(divergent))
         self.assertLess(deep.checkpoint_rank(lower_forcing), deep.checkpoint_rank(base))
 
+    def test_checkpoint_success_threshold_scales_with_evaluation_count(self) -> None:
+        metrics = {"divergence_count": 0, "successful_trial_count": 4,
+                   "episode_negative_lobe_percentages": [60.] * 8}
+        self.assertFalse(deep.checkpoint_is_eligible(metrics))
+        self.assertTrue(deep.checkpoint_is_eligible({**metrics, "successful_trial_count": 5}))
+        self.assertFalse(deep.checkpoint_is_eligible({**metrics, "successful_trial_count": 5, "divergence_count": 1}))
+        self.assertFalse(deep.checkpoint_is_eligible({**metrics, "successful_trial_count": 5}, required_successes=21))
+
     def test_checkpoint_restore_includes_all_random_generators(self) -> None:
         settings = tiny_settings()
         agent = deep.DoubleDQNAgent(settings, torch.device("cpu"))
@@ -290,6 +347,10 @@ class DeepQLearningTests(unittest.TestCase):
                 np.testing.assert_allclose(reward_axis.lines[1].get_ydata(), run["history"]["rolling_mean_rewards"])
                 self.assertEqual(reward_axis.get_xlabel(), "Episode")
                 self.assertEqual(reward_axis.get_ylabel(), "Total reward")
+                loss_axis = figures["training_loss.png"].axes[0]
+                np.testing.assert_allclose(loss_axis.lines[0].get_ydata(), run["history"]["episode_mean_losses"], equal_nan=True)
+                expected_loss_trend, _ = deep._rolling_finite_statistics(run["history"]["episode_mean_losses"])
+                np.testing.assert_allclose(loss_axis.lines[1].get_ydata(), expected_loss_trend, equal_nan=True)
                 control_axis = figures["evaluation_control_correction.png"].axes[0]
                 control = control_axis.lines[0]
                 end_time = qlearning.steps_to_lyapunov_times(1)

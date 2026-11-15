@@ -1,0 +1,56 @@
+[
+  {
+    "forcing": -2.5,
+    "mean_fraction": 0.4854664855072464,
+    "median_fraction": 0.478713768115942,
+    "ics_at_least_51_percent": 33
+  },
+  {
+    "forcing": -1.875,
+    "mean_fraction": 0.501141304347826,
+    "median_fraction": 0.4882246376811594,
+    "ics_at_least_51_percent": 42
+  },
+  {
+    "forcing": -1.25,
+    "mean_fraction": 0.4948596014492753,
+    "median_fraction": 0.48890398550724634,
+    "ics_at_least_51_percent": 39
+  },
+  {
+    "forcing": -0.625,
+    "mean_fraction": 0.4942255434782608,
+    "median_fraction": 0.4784873188405797,
+    "ics_at_least_51_percent": 41
+  },
+  {
+    "forcing": 0.0,
+    "mean_fraction": 0.49301177536231877,
+    "median_fraction": 0.4988677536231884,
+    "ics_at_least_51_percent": 42
+  },
+  {
+    "forcing": 0.625,
+    "mean_fraction": 0.4963315217391305,
+    "median_fraction": 0.5020380434782609,
+    "ics_at_least_51_percent": 44
+  },
+  {
+    "forcing": 1.25,
+    "mean_fraction": 0.4886594202898551,
+    "median_fraction": 0.49886775362318836,
+    "ics_at_least_51_percent": 44
+  },
+  {
+    "forcing": 1.875,
+    "mean_fraction": 0.5068976449275362,
+    "median_fraction": 0.49886775362318836,
+    "ics_at_least_51_percent": 47
+  },
+  {
+    "forcing": 2.5,
+    "mean_fraction": 0.5045471014492753,
+    "median_fraction": 0.5280797101449275,
+    "ics_at_least_51_percent": 57
+  }
+]

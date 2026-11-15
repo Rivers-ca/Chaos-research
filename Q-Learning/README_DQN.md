@@ -47,6 +47,29 @@ with a poor policy. Evaluation starts are shared with the training ensemble, so
 these plots do not establish generalization to unseen initial states.
 Checkpoint parameter changes depend on the spacing between checkpoints.
 
+## Long-horizon robustness study
+
+The [100-IC study report](dqn_robustness_20261114/REPORT.md) and
+[browsable report](dqn_robustness_20261114/index.html) compare the original
+1,000-episode controller, zero forcing, and one revised training attempt.
+Each controller uses the same 100 separate initial states for 20 Lyapunov times.
+The [occupancy histogram](dqn_robustness_20261114/comparison_occupancy_histogram.png)
+plots the number of ICs versus their negative-lobe time fraction.
+
+`EvaluateDQNRobustness.py` freezes a saved controller and evaluates an independent,
+balanced attractor ensemble, including zero- and constant-forcing references.
+`RetryDQNRobustness.py` runs one explicitly configured retry; it keeps the default
+two-neuron architecture unchanged for other runs but uses eight neurons per
+hidden layer in that experiment. Its `--evaluate-only` option reuses a completed
+retry without training again. `ReportDQNRobustness.py` builds the comparison report.
+Exact commands and parameters are recorded in the report.
+
+The new `DeepExperimentDefaults` options `reward_scale`, `train_frequency`, and
+`bootstrap_time_limits` default to `1.0`, `1`, and `False` for compatibility.
+Reward scaling applies to optimizer targets; replay and plotted physical returns
+retain their original units. Checkpoint eligibility now requires a strict majority
+of the actual evaluation trials, retaining the original 21-of-40 rule for 40 ICs.
+
 ## Plot an existing run
 
 ```sh
