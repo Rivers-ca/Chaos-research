@@ -53,8 +53,9 @@ The [100-IC study report](dqn_robustness_20261114/REPORT.md) and
 [browsable report](dqn_robustness_20261114/index.html) compare the original
 1,000-episode controller, zero forcing, and one revised training attempt.
 Each controller uses the same 100 separate initial states for 20 Lyapunov times.
-The [occupancy histogram](dqn_robustness_20261114/comparison_occupancy_histogram.png)
-plots the number of ICs versus their negative-lobe time fraction.
+The [original-controller histogram](dqn_robustness_20261114/baseline_occupancy_histogram.png)
+and [retry histogram](dqn_robustness_20261114/retry_occupancy_histogram.png)
+plot the number of ICs versus their negative-lobe time fraction.
 
 `EvaluateDQNRobustness.py` freezes a saved controller and evaluates an independent,
 balanced attractor ensemble, including zero- and constant-forcing references.

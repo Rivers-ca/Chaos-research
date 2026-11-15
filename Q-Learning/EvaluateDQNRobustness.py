@@ -16,8 +16,7 @@ import time
 import DeepQLearning as deep
 import QLearning as qlearning
 import numpy as np
-from matplotlib import pyplot as plt
-from matplotlib.ticker import MaxNLocator
+from DQNRobustnessPlots import plot_histogram
 
 
 def make_holdout_initial_states(count: int = 100) -> np.ndarray:
@@ -106,23 +105,6 @@ def summarize(evaluation, starts) -> dict:
         "all_trials_full_horizon": bool(np.all(np.asarray(evaluation["episode_lengths"]) == evaluation["horizon_steps"])),
         "runtime_seconds": evaluation["metrics"]["runtime_seconds"],
     }
-
-
-def plot_histogram(evaluations: dict, output: Path) -> None:
-    fig, ax = plt.subplots(figsize=(10, 5))
-    bins = np.linspace(0, 1, 21)
-    for label, evaluation in evaluations.items():
-        values = np.asarray(evaluation["episode_negative_lobe_percentages"]) / 100
-        if np.histogram(values, bins=bins)[0].sum() != len(values):
-            raise ValueError("histogram must account for every initial condition")
-        ax.hist(values, bins=bins, histtype="step", linewidth=2, label=f"{label} (n={len(values)})")
-    ax.axvline(.51, color="gray", linestyle="--", linewidth=1, label="51% reference")
-    ax.set(xlabel="Fraction of time in negative lobe (x < 0)", ylabel="Number of initial conditions",
-           title="Negative-lobe occupancy over 20 Lyapunov times per IC", xlim=(0, 1))
-    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
-    ax.grid(alpha=.2)
-    ax.legend()
-    deep._save_figure(fig, output)
 
 
 def constant_forcing_sweep(settings, starts) -> list[dict]:

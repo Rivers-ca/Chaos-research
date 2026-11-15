@@ -8,12 +8,51 @@ import html
 import json
 from pathlib import Path
 import pickle
+import pickletools
+from types import SimpleNamespace
+import zipfile
 
-import DeepQLearning as deep
-import EvaluateDQNRobustness as robust
+from DQNRobustnessPlots import plot_histogram, save_figure
 import QLearning as qlearning
 import numpy as np
 from matplotlib import pyplot as plt
+
+
+def checkpoint_metadata(path: Path) -> dict:
+    """Read scalar metadata from torch.save's pickle without importing torch.
+
+    pickletools scans opcodes; it neither unpickles tensors nor executes globals.
+    """
+    required = {"episode", "global_step", "gradient_steps"}
+    result, pending = {}, None
+    with zipfile.ZipFile(path) as archive:
+        name = next(name for name in archive.namelist() if name.endswith("/data.pkl") or name == "data.pkl")
+        for opcode, argument, _ in pickletools.genops(archive.read(name)):
+            if opcode.name in {"BINUNICODE", "SHORT_BINUNICODE", "UNICODE"} and argument in required:
+                pending = argument
+            elif pending and opcode.name in {"BININT", "BININT1", "BININT2", "INT", "LONG1", "LONG4"}:
+                result[pending], pending = int(argument), None
+            if required.issubset(result):
+                return result
+    raise ValueError("checkpoint is missing expected scalar metadata")
+
+
+def training_divergence_count(path: Path, expected_episodes: int) -> int:
+    """Read the native bool history list without deserializing training tensors."""
+    found, collecting, values = False, False, []
+    with gzip.open(path, "rb") as stream:
+        for opcode, argument, _ in pickletools.genops(stream):
+            if opcode.name in {"BINUNICODE", "SHORT_BINUNICODE", "UNICODE"} and argument == "diverged":
+                found = True
+            elif found and opcode.name == "EMPTY_LIST":
+                collecting = True
+            elif collecting and opcode.name in {"NEWTRUE", "NEWFALSE"}:
+                values.append(opcode.name == "NEWTRUE")
+            elif collecting and opcode.name == "APPENDS" and len(values) == expected_episodes:
+                return sum(values)
+            elif collecting and opcode.name in {"BINUNICODE", "SHORT_BINUNICODE", "UNICODE"}:
+                break
+    raise ValueError("training divergence history length does not match the final episode")
 
 
 def paired_summary(before, after) -> dict:
@@ -26,6 +65,20 @@ def paired_summary(before, after) -> dict:
             "ics_improved": int(np.count_nonzero(difference > 1e-12)),
             "ics_worsened": int(np.count_nonzero(difference < -1e-12)),
             "ics_unchanged": int(np.count_nonzero(np.abs(difference) <= 1e-12))}
+
+
+def unshaped_episode_cost(evaluation, settings) -> float:
+    """Exact original environment cost for completed, nondivergent episodes."""
+    if not np.all(np.asarray(evaluation["episode_lengths"]) == evaluation["horizon_steps"]):
+        return None
+    costs = []
+    for trajectory, controls in zip(evaluation["trajectories"], evaluation["control_values"]):
+        states = np.asarray(trajectory)
+        state_cost = np.asarray(qlearning.phi(states[:, 0])).copy()
+        state_cost[np.linalg.norm(states - qlearning.TARGET_FIXED_POINT, axis=1) <= qlearning.FIXED_POINT_TOLERANCE] = 0.
+        state_cost[np.linalg.norm(states - qlearning.POSITIVE_FIXED_POINT, axis=1) <= qlearning.FIXED_POINT_TOLERANCE] = qlearning.POSITIVE_LOBE_PENALTY
+        costs.append(np.mean(state_cost) + settings.control_cost * np.mean((np.asarray(controls) / settings.u_ref) ** 2))
+    return float(np.mean(costs))
 
 
 def build_report(study: Path) -> dict:
@@ -51,7 +104,7 @@ def build_report(study: Path) -> dict:
         "retry_vs_original": paired_summary(fractions["Original DQN"], fractions["Revised DQN"]),
         "retry_vs_zero": paired_summary(fractions["Zero forcing"], fractions["Revised DQN"]),
     }
-    robust.plot_histogram(evaluations, study / "comparison_occupancy_histogram.png")
+    plot_histogram(evaluations, study / "comparison_occupancy_histogram.png")
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
     colors = np.where(starts[:, 0] < 0, "tab:blue", "tab:orange")
     axes[0].scatter(fractions["Original DQN"], fractions["Revised DQN"], c=colors, alpha=.75)
@@ -66,7 +119,7 @@ def build_report(study: Path) -> dict:
     axes[1].legend()
     for axis in axes:
         axis.grid(alpha=.2)
-    deep._save_figure(fig, study / "paired_occupancy_and_forcing.png")
+    save_figure(fig, study / "paired_occupancy_and_forcing.png")
 
     sweep = json.loads((study / "constant_forcing_sweep.json").read_text())
     zero_sweep = next(item for item in sweep if np.isclose(item["forcing"], 0.0))
@@ -79,7 +132,7 @@ def build_report(study: Path) -> dict:
     ax.set(xlabel="Constant forcing u", ylabel="Mean negative-lobe occupancy (%)", title="Is feedback better than a fixed bias?")
     ax.grid(alpha=.2)
     ax.legend()
-    deep._save_figure(fig, study / "constant_forcing_comparison.png")
+    save_figure(fig, study / "constant_forcing_comparison.png")
 
     rows = []
     for index, start in enumerate(starts):
@@ -90,10 +143,14 @@ def build_report(study: Path) -> dict:
         rows.append(row)
     (study / "per_ic_results.json").write_text(json.dumps(rows, indent=2))
 
-    before_run = deep.load_deep_q_learning_run(Path(original["source_run"]))
-    after_run = deep.load_deep_q_learning_run(study / "retry_training" / deep.DEEP_RUN_FILENAME)
-    before_settings = deep.DeepExperimentDefaults(**before_run["settings"])
-    after_settings = deep.DeepExperimentDefaults(**after_run["settings"])
+    before_directory = Path(original["source_run"]).parent
+    after_directory = study / "retry_training"
+    before_settings = SimpleNamespace(**json.loads((before_directory / "parameters.json").read_text()))
+    after_settings = SimpleNamespace(**json.loads((after_directory / "parameters.json").read_text()))
+    before_checkpoint = checkpoint_metadata(before_directory / "final_model.pt")
+    after_checkpoint = checkpoint_metadata(after_directory / "final_model.pt")
+    if after_checkpoint["episode"] != after_settings.episodes:
+        raise ValueError("retry checkpoint is not the completed final episode")
     changes = json.loads((study / "retry_changes.json").read_text())
     horizon = original["horizon_steps"]
     lyapunov_times = qlearning.steps_to_lyapunov_times(horizon)
@@ -103,25 +160,32 @@ def build_report(study: Path) -> dict:
         "summary": summaries, "paired_comparisons": comparisons,
         "actual_evaluation_lyapunov_times": lyapunov_times,
         "initial_states_sha256": hashlib.sha256((study / "initial_states.json").read_bytes()).hexdigest(),
-        "original_gradient_steps": before_run["final_checkpoint"]["gradient_steps"],
-        "retry_gradient_steps": after_run["final_checkpoint"]["gradient_steps"],
-        "retry_training_episodes": len(after_run["history"]["episode_rewards"]),
-        "retry_training_divergences": int(np.count_nonzero(after_run["history"]["diverged"])),
+        "original_gradient_steps": before_checkpoint["gradient_steps"],
+        "retry_gradient_steps": after_checkpoint["gradient_steps"],
+        "retry_training_episodes": after_checkpoint["episode"],
+        "retry_training_divergences": training_divergence_count(after_directory / "deep_q_learning_run.pkl.gz", after_checkpoint["episode"]),
         "original_effective_discount_horizon_lt": discount_before,
         "retry_effective_discount_horizon_lt": discount_after,
-        "retry_final_validation_success_count": after_run["evaluation"]["metrics"]["successful_trial_count"],
         "checkpoint_selection": "Final episode for both controllers; no selection on the 100-IC comparison",
         "training_seed": after_settings.network_seed,
         "integration": "Explicit Euler, dt=0.01, repository Lyapunov exponent conversion=0.9056",
         "histogram_bin_edges": np.linspace(0, 1, 21).tolist(),
+        "unshaped_environment_cost": {
+            label: unshaped_episode_cost(value, before_settings)
+            for label, value in evaluations.items()
+        },
+        "mean_absolute_forcing_reduction_fraction": 1 - revised["mean_absolute_forcing"] / original["mean_absolute_forcing"],
+        "mean_squared_forcing_reduction_fraction": 1 - (revised["rms_forcing"] / original["rms_forcing"]) ** 2,
+        "implementation_commit_at_training": (study / "implementation_commit.txt").read_text().strip() if (study / "implementation_commit.txt").exists() else None,
     }
     (study / "comparison_metrics.json").write_text(json.dumps(metrics, indent=2))
-    del before_run, after_run
 
     gain = 100 * comparisons["retry_vs_original"]["mean_change"]
     interval = np.asarray(comparisons["retry_vs_original"]["descriptive_bootstrap_95_interval"]) * 100
     outcome = ("The retry improved mean occupancy on this comparison set."
-               if gain > 0 else "The retry did not improve mean occupancy; retain the original controller as the better measured occupancy baseline.")
+               if gain > 0 else "The retry did not improve mean occupancy; the original remains the better measured occupancy baseline.")
+    if revised["mean_absolute_forcing"] < original["mean_absolute_forcing"]:
+        outcome += f" The retry reduced mean |u| by {metrics['mean_absolute_forcing_reduction_fraction']:.1%}, so it offers an effort/occupancy tradeoff rather than an across-the-board improvement."
     lead = (f"100 distinct ICs (50 initially in each lobe), each evaluated for 20 Lyapunov times. "
             f"Original: {original['mean_fraction']:.1%}; revised: {revised['mean_fraction']:.1%}; zero forcing: {zero['mean_fraction']:.1%}. "
             f"{outcome}")
@@ -134,6 +198,24 @@ def build_report(study: Path) -> dict:
         "Small raw Huber loss was insufficient evidence of useful control: horizon-normalized per-transition rewards are tiny. Target scaling is now configurable without changing physical replay rewards or reported returns. A positive scaling factor improves numerical signal scale; its individual effect was not isolated.",
         "A 41-parameter, two-neuron-per-layer network is a severe capacity restriction. The retry tests a still-small 185-parameter network with eight neurons per layer. Capacity limitation is a hypothesis; it was not proven by the original low loss or by this combined intervention.",
     ]
+    saturation = {}
+    for label, item in summaries.items():
+        distribution = item["forcing_distribution"]
+        saturation[label] = sum(count for action, count in distribution.items() if np.isclose(abs(float(action)), before_settings.u_ref)) / sum(distribution.values())
+    diagnoses.append(
+        f"The revised policy used the full action grid and reduced time at the forcing limit from {saturation['Original DQN']:.1%} to {saturation['Revised DQN']:.1%}. "
+        f"Mean squared forcing fell by {metrics['mean_squared_forcing_reduction_fraction']:.1%}. "
+        f"However, ICs reaching 51% occupancy fell from {original['ics_at_least_51_percent']} to {revised['ics_at_least_51_percent']}, "
+        f"and ICs reaching 70% fell from {original['ics_at_least_70_percent']} to {revised['ics_at_least_70_percent']}. "
+        "The changes affected policy behavior but did not resolve inconsistent lobe preference. They do not establish convergence."
+    )
+    physical_cost = metrics["unshaped_environment_cost"]
+    if all(value is not None for value in physical_cost.values()):
+        diagnoses.append(
+            f"Recomputing the unchanged, unshaped environment objective gives mean costs {physical_cost['Original DQN']:.5f} (original), "
+            f"{physical_cost['Revised DQN']:.5f} (retry), and {physical_cost['Zero forcing']:.5f} (zero forcing); lower is better. "
+            "This removes the different potential-shaping terms from the comparison and shows whether effort savings compensate for state-cost changes under the existing control-cost weight."
+        )
     fixes = [
         "One fresh 1,000-episode retrain, using 20-Lyapunov-time episodes and 100 training ICs; no continuation from the original weights.",
         f"Discount factor raised to {after_settings.discount_factor}, an effective geometric horizon of {discount_after:.2f} Lyapunov times. Optional fixed-point potential shaping removed, leaving the existing lobe/control cost.",
@@ -154,12 +236,13 @@ def build_report(study: Path) -> dict:
                f"{comparisons['retry_vs_original']['ics_improved']}/100 ICs improved and {comparisons['retry_vs_original']['ics_worsened']}/100 worsened. "
                f"Mean |u| changed from {original['mean_absolute_forcing']:.3f} to {revised['mean_absolute_forcing']:.3f}. "
                f"Evaluation divergences: original {original['divergence_count']}, revised {revised['divergence_count']}, zero forcing {zero['divergence_count']}.")
-    headers = ["Controller", "Mean negative fraction", "Median", "ICs ≥51%", "ICs ≥70%", "Mean |u|", "RMS u"]
+    headers = ["Controller", "Mean negative fraction", "Median", "SD (pp)", "ICs ≥51%", "ICs ≥70%", "Mean |u|", "RMS u"]
     table_rows = [[label, f"{item['mean_fraction']:.2%}", f"{item['median_fraction']:.2%}",
+                   f"{item['std_fraction'] * 100:.2f}",
                    str(item['ics_at_least_51_percent']), str(item['ics_at_least_70_percent']),
                    f"{item['mean_absolute_forcing']:.3f}", f"{item['rms_forcing']:.3f}"]
                   for label, item in summaries.items()]
-    md_table = "| " + " | ".join(headers) + " |\n|" + "|".join(["---"] * len(headers)) + "|\n"
+    md_table = "| " + " | ".join(value.replace("|", "\\|") for value in headers) + " |\n|" + "|".join(["---"] * len(headers)) + "|\n"
     md_table += "\n".join("| " + " | ".join(row) + " |" for row in table_rows)
     change_table = "| Setting | Before | Retry |\n|---|---|---|\n" + "\n".join(
         f"| {key} | {item['before']} | {item['after']} |" for key, item in changes.items())
