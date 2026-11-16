@@ -18,6 +18,7 @@ def main():
         if not source.name.startswith("evaluation_"):
             shutil.copy2(source, output / source.name)
     # These rewards are checkpoint evaluations during training, not a new run.
+    shutil.copy2(training / "evaluation_rewards.png", output / "evaluation_rewards.png")
     shutil.copy2(training / "evaluation_rewards.png", output / "training_checkpoint_evaluation_rewards.png")
     shutil.copy2(training / "parameters.json", output / "training_parameters.json")
     for gain, target in (("0.5", output), ("0.0625", output / "gain_0.0625_comparison")):
@@ -37,11 +38,18 @@ def main():
         shutil.copy2(confirmation / name, output / name)
     (output / "README.md").write_text(
         "# DQN training and fresh gain evaluation plots\n\n"
+        "## Training and convergence plots\n\n"
+        "- [Reward vs. Episodes](training_rewards.png): total training reward and 100-episode rolling average.\n"
+        "- [Layer convergence](layer_convergence.png): weights, biases, and RMS changes between checkpoints.\n"
+        "- [Training convergence](training_convergence.png): reward rate, reward-rate standard deviation, loss, and Q-values.\n"
+        "- [Evaluation rewards](evaluation_rewards.png): greedy rewards without exploration at training checkpoints, with standard deviation across evaluation ICs.\n\n"
         "`training_rewards.png`, `training_loss.png`, `layer_convergence.png`, and "
         "the other training/checkpoint plots come from the original 1,000-episode "
         "gamma=0.9, alpha=0.01, 8x8 network training. They use the original training "
         "action scale. No weights were updated in the latest frozen-gain test.\n\n"
-        "The root `evaluation_*.png` plots show the new gain 1/2 evaluation: "
+        "`evaluation_rewards.png` (also saved as `training_checkpoint_evaluation_rewards.png`) "
+        "shows the source training checkpoint evaluations at the original action scale. "
+        "The remaining root `evaluation_*.png` plots show the new gain 1/2 evaluation: "
         "100 fresh ICs, 20 Lyapunov times each. `gain_0.0625_comparison/` contains "
         "the standard plots for gain 1/16 on the same ICs. Each gain has its own "
         "physical reward including its scaled forcing cost. Evaluation trajectories "
