@@ -93,6 +93,11 @@ Both descriptive intervals include 50%, so increased gain did not establish
 a stronger margin. See the [occupancy histogram](dqn_minimal_lookahead_20261115/gain_0.5_confirmation/occupancy_histogram.png)
 and [paired IC plot](dqn_minimal_lookahead_20261115/gain_0.5_confirmation/paired_occupancy.png).
 
+The [standard saved DQN plot set](q_learning_plots/Saved_Plots/DQN/20261115_ep1000_gamma0.9_alpha0.01_gain_comparison/README.md)
+includes the source network's reward, loss, and layer plots plus the fresh gain
+evaluation trajectories and occupancy diagnostics. Rebuild it with
+`python Q-Learning/ExportDQNOutputGainPlots.py`.
+
 ## Plot an existing run
 
 ```sh
