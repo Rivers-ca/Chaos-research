@@ -71,6 +71,28 @@ Reward scaling applies to optimizer targets; replay and plotted physical returns
 retain their original units. Checkpoint eligibility now requires a strict majority
 of the actual evaluation trials, retaining the original 21-of-40 rule for 40 ICs.
 
+## Low-lookahead, low-forcing trial
+
+The [low-lookahead experiment report](dqn_minimal_lookahead_20261115/REPORT.md)
+tests immediate-reward training first, then the shortest qualifying discount in
+the tested grid. Gamma 0 failed the occupancy checks. Gamma 0.9 with output gain
+1/16 produced 50.53% mean occupancy and mean absolute forcing 0.07175 on 100
+confirmation ICs over 20 Lyapunov times. Its descriptive interval includes 50%,
+so it remains provisional. These are mean-occupancy results, not per-IC guarantees.
+
+Use `MinimizeDQNLookahead.load_selected_controller(study_directory)` to load the
+calibrated controller. `select_forcing(state)` returns the scaled forcing;
+loading the raw network alone does not apply the saved gain. With the existing
+discrete environment, use the controller's scaled `settings` and `select_action`.
+
+The [fresh output-gain comparison](dqn_minimal_lookahead_20261115/gain_0.5_confirmation/REPORT.md)
+keeps the network, gamma=0.9, and alpha=0.01 fixed across 100 new ICs for
+20 Lyapunov times each. Gain 1/2 reached 50.64% mean negative-lobe occupancy
+with mean absolute forcing 0.57875; gain 1/16 reached 50.78% with 0.07223.
+Both descriptive intervals include 50%, so increased gain did not establish
+a stronger margin. See the [occupancy histogram](dqn_minimal_lookahead_20261115/gain_0.5_confirmation/occupancy_histogram.png)
+and [paired IC plot](dqn_minimal_lookahead_20261115/gain_0.5_confirmation/paired_occupancy.png).
+
 ## Plot an existing run
 
 ```sh

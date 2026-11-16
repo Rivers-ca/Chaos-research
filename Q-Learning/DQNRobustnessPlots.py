@@ -15,7 +15,7 @@ def save_figure(figure, path: Path) -> None:
     plt.close(figure)
 
 
-def plot_histogram(evaluations: dict, output: Path) -> None:
+def plot_histogram(evaluations: dict, output: Path, reference_fraction: float = .51) -> None:
     fig, ax = plt.subplots(figsize=(10, 5))
     bins = np.linspace(0, 1, 21)
     for label, evaluation in evaluations.items():
@@ -24,7 +24,8 @@ def plot_histogram(evaluations: dict, output: Path) -> None:
             plt.close(fig)
             raise ValueError("histogram must account for every initial condition")
         ax.hist(values, bins=bins, histtype="step", linewidth=2, label=f"{label} (n={len(values)})")
-    ax.axvline(.51, color="gray", linestyle="--", linewidth=1, label="51% reference")
+    ax.axvline(reference_fraction, color="gray", linestyle="--", linewidth=1,
+               label=f"{100 * reference_fraction:g}% reference")
     ax.set(xlabel="Fraction of time in negative lobe (x < 0)", ylabel="Number of initial conditions",
            title="Negative-lobe occupancy over 20 Lyapunov times per IC", xlim=(0, 1))
     ax.yaxis.set_major_locator(MaxNLocator(integer=True))

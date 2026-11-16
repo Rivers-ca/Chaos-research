@@ -394,19 +394,22 @@ class DoubleDQNAgent:
         states_t = torch.as_tensor(states, device=self.device)
         actions_t = torch.as_tensor(actions, device=self.device).unsqueeze(1)
         rewards_t = torch.as_tensor(rewards, device=self.device)
-        next_states_t = torch.as_tensor(next_states, device=self.device)
-        dones_t = torch.as_tensor(dones, device=self.device)
 
         predicted_all = self.online_network(states_t)
         predicted = predicted_all.gather(1, actions_t).squeeze(1)
         with torch.no_grad():
-            # Double DQN: online selects, target evaluates.
-            next_online = self.online_network(next_states_t)
-            next_actions = self._preferred_argmax(next_online).unsqueeze(1)
-            next_target = self.target_network(next_states_t).gather(1, next_actions).squeeze(1)
             # Scale only optimizer targets. Replay and reported returns retain
             # the physical reward units so evaluation remains comparable.
-            targets = self.settings.reward_scale * rewards_t + self.settings.discount_factor * (1.0 - dones_t) * next_target
+            targets = self.settings.reward_scale * rewards_t
+            if self.settings.discount_factor > 0.0:
+                # Double DQN: online selects, target evaluates. With gamma=0,
+                # neither network evaluates a future state during the update.
+                next_states_t = torch.as_tensor(next_states, device=self.device)
+                dones_t = torch.as_tensor(dones, device=self.device)
+                next_online = self.online_network(next_states_t)
+                next_actions = self._preferred_argmax(next_online).unsqueeze(1)
+                next_target = self.target_network(next_states_t).gather(1, next_actions).squeeze(1)
+                targets = targets + self.settings.discount_factor * (1.0 - dones_t) * next_target
 
         loss = F.smooth_l1_loss(predicted, targets)
         self.optimizer.zero_grad(set_to_none=True)

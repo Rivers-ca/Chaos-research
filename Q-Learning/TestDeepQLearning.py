@@ -166,6 +166,21 @@ class DeepQLearningTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tiny_settings(reward_scale=0)
 
+    def test_zero_discount_does_not_evaluate_future_states(self) -> None:
+        settings = tiny_settings(batch_size=1, minimum_replay_size=1, discount_factor=0.)
+        agent = deep.DoubleDQNAgent(settings, torch.device("cpu"))
+        for parameter in agent.online_network.parameters():
+            parameter.data.zero_()
+        state = np.array([0., 1., 1.05])
+        agent.observe(state, 0, 1., state, False)
+        with (
+            patch.object(agent.target_network, "forward", side_effect=AssertionError("future target evaluated")),
+            patch.object(agent.online_network, "forward", wraps=agent.online_network.forward) as online,
+        ):
+            stats = agent.train_step()
+            self.assertEqual(online.call_count, 1)
+        self.assertAlmostEqual(stats["loss"], .5, places=6)
+
     def test_sparse_training_still_updates_target_when_interval_is_crossed(self) -> None:
         settings = tiny_settings(batch_size=1, minimum_replay_size=1, train_frequency=2, target_update_interval=3)
         agent = deep.DoubleDQNAgent(settings, torch.device("cpu"))

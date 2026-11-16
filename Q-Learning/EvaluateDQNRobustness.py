@@ -59,6 +59,11 @@ class FrozenDQNPolicy:
             values = self.online_network(deep.torch.as_tensor(self.normalizer.normalize(state)).unsqueeze(0))
             return int(deep.DoubleDQNAgent._preferred_argmax(self, values).item())
 
+    def select_actions(self, states):
+        with deep.torch.no_grad():
+            values = self.online_network(deep.torch.as_tensor(self.normalizer.normalize(states)))
+            return deep.DoubleDQNAgent._preferred_argmax(self, values).cpu().numpy()
+
 
 def evaluate_in_chunks(settings, policy, starts, *, label, chunk_size=10):
     env = qlearning.LorenzEnvEuler(settings.environment_settings(), training=False, controlled=True)
