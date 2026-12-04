@@ -399,7 +399,7 @@ class DoubleDQNAgent:
         predicted = predicted_all.gather(1, actions_t).squeeze(1)
         with torch.no_grad():
             # Scale only optimizer targets. Replay and reported returns retain
-            # the physical reward units so evaluation remains comparable.
+            # DQN target and loss
             targets = self.settings.reward_scale * rewards_t
             if self.settings.discount_factor > 0.0:
                 # Double DQN: online selects, target evaluates. With gamma=0,

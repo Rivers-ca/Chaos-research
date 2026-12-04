@@ -1,4 +1,11 @@
 -Fix Bad Code!
+-SWITCH TO RK4 ASAP
+
+-Reduce the penalities for DQN
+-See if it works with stronger effort 
+-Hydrogym we can solve with both mpc and rl 
+    -Mpc model predictive control 
+        -Patkics method    
 
 
 -✅COMMIT TO GITHUB RN!!!!
