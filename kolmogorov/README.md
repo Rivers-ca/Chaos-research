@@ -1,6 +1,6 @@
 # Kolmogorov flow control with Double DQN
 
-[Results](https://rivers-ca.github.io/Chaos-research/kolmogorov/results.html) · [Experimental process](https://rivers-ca.github.io/Chaos-research/kolmogorov/process.html) · [Baseline comparison](https://rivers-ca.github.io/Chaos-research/kolmogorov/baselines.html)
+[Results](results.md) · [Experiment plan and process](kolmogorov-plan.md) · [Baseline comparison](baselines.md)
 
 Three locked Double DQN policies were evaluated on the corrected HydroGym Kolmogorov flow solver at Re = 40 on a 64 × 64 grid. The primary held-out evaluation ran for 25 Lyapunov times at dt = 0.01. Each objective had a separate policy and a fixed panel of initial conditions.
 
