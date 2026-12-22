@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Baseline comparison · Kolmogorov flow</title><style>
+:root{color-scheme:light;--paper:#f7f5ef;--panel:#fffdf8;--ink:#24242e;--sub:#565461;--line:#ded9e4;--brand:#5236a2;--soft:#eee7fa;--good:#15654c;--bad:#a14342;--sans:Inter,system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+a{color:var(--brand);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #8766cf;outline-offset:3px}
+.shell{max-width:1100px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+.site-head{border-bottom:1px solid #ddd7cc;padding:15px 0}.top{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}.brand{font-weight:760;letter-spacing:-.02em}.nav{display:flex;gap:6px;flex-wrap:wrap}.nav a{display:block;text-decoration:none;padding:6px 10px;border-radius:8px;color:var(--sub);font-size:.89rem}.nav a[aria-current]{color:#422687;background:var(--soft);font-weight:720}
+.hero{padding:clamp(25px,5vw,54px) 0 24px}.eyebrow,.tag{font-size:.74rem;font-weight:760;letter-spacing:.095em;text-transform:uppercase;color:var(--brand)}h1,h2,p{margin:0}h1{font:clamp(2.3rem,6.2vw,4.6rem)/.99 var(--serif);letter-spacing:-.06em;max-width:840px;margin:.18em 0 .24em}h2{font:clamp(1.48rem,3vw,2.05rem)/1.14 var(--serif);letter-spacing:-.032em}.lede{color:var(--sub);max-width:760px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.controls button,.stage-list button,.step-button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:42px}.controls button[aria-pressed=true],.stage-list button[aria-pressed=true]{background:var(--soft);border-color:#ad96dd;color:#422687;font-weight:700}.stage-list button{text-align:left}.stage-list{display:grid;gap:6px;align-content:start}.stage-list small{display:block;color:var(--sub)}.stage-layout{display:grid;grid-template-columns:minmax(175px,235px) minmax(0,1fr);gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,25px);margin-bottom:14px;min-width:0}.panel h2{margin-bottom:7px}.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:14px}.readout div{padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}.readout strong{display:block;font:clamp(1.25rem,3.2vw,2.05rem)/1.15 var(--serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:4px}.muted{color:var(--sub);font-size:.87rem}.callout{padding:12px 14px;background:var(--soft);border-radius:9px;margin:12px 0}.caption{margin:8px 0 0;color:var(--sub);font-size:.84rem}.facts{padding-left:1.2em;margin:12px 0 0}.facts li{margin:.3em 0}.facts li::marker{color:var(--brand)}
+.forests{display:grid;gap:12px;margin-top:16px}.rowlabel{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 12px;font-size:.91rem}.rowlabel strong,.amount{font-variant-numeric:tabular-nums}.trace{position:relative;height:19px;margin-top:3px;background:#f1eef4;border-radius:3px}.zero{position:absolute;top:0;bottom:0;border-left:1px dashed #6d6975}.ci,.pt{position:absolute;background:var(--mark,var(--brand))}.ci{height:3px;top:8px}.pt{height:9px;width:9px;border-radius:50%;top:5px;transform:translateX(-50%)}.axis{display:flex;justify-content:space-between;margin-top:3px;color:var(--sub);font-size:.76rem}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th:not(:first-child),td{text-align:right;font-variant-numeric:tabular-nums}thead th{font-size:.81rem;color:var(--sub);font-weight:600}tbody tr:last-child>*{border-bottom:0}
+.forcing{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.forcing label{font-weight:650}.forcing input{width:100%;max-width:450px;display:block;accent-color:var(--brand)}.forcing output{font-variant-numeric:tabular-nums}.forcing svg{display:block;width:100%;height:clamp(110px,22vw,160px);margin:8px 0}.forcing path{vector-effect:non-scaling-stroke;fill:none;stroke-width:2}.forcing path:first-of-type{stroke:#77727f;stroke-dasharray:5 4}.forcing path:last-of-type{stroke:var(--brand)}.forcing .formula{font-family:var(--serif);font-size:1.16rem}.forcing .slider-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.recorded{margin-top:12px}.recorded img{display:block;width:100%;height:auto;margin-top:12px}.recorded summary{cursor:pointer}
+footer{font-size:.87rem;color:var(--sub);padding:4px 0 28px;display:flex;gap:8px 16px;flex-wrap:wrap}sup,sub{line-height:0}[hidden]{display:none!important}
+@media(max-width:570px){.stage-layout{grid-template-columns:1fr}.stage-list{grid-template-columns:repeat(2,minmax(0,1fr))}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}.readout div:last-child{grid-column:1/-1}.rowlabel{display:grid}.top{align-items:flex-start}}
+</style></head>
+<body data-section="baselines">
+<header class="site-head"><div class="shell top"><div class="brand">Kolmogorov Flow Study</div><nav class="nav" aria-label="Explainers"><a href="results.html">Results</a><a href="process.html">Experimental process</a><a href="baselines.html" aria-current="page">Baseline comparison</a></nav></div></header>
+<main class="shell"><header class="hero"><div class="eyebrow">Matched-effort evidence</div><h1>What did feedback add?</h1><p class="lede">Compare the locked Double DQN policy with an uncontrolled flow, steady mode-4 forcing, and the same actions played in shuffled order.</p></header><div id="objectives" class="controls" role="group" aria-label="Objective"></div>
+<div class="panel">
+  <h2>Average outcome and forcing</h2>
+  <p id="meaning" class="callout" aria-live="polite"></p>
+  <table><thead><tr><th scope="col">Controller</th><th scope="col">Mean score</th><th scope="col">Mean-square control forcing</th></tr></thead><tbody id="score-table"></tbody></table>
+  <p class="caption">Constant and shuffled arms match Double DQN’s control effort separately for each starting field. Patrick’s BPTT controller was outside the final execution scope.</p>
+</div>
+<div class="panel">
+  <h2>Paired differences</h2>
+  <div id="plot"></div>
+  <p class="caption" id="units"></p>
+</div></main>
+<footer class="shell"><a href="https://github.com/Rivers-ca/Chaos-research/releases/tag/kolmogorov-dqn-25tl-v1">Data and published figures</a><a href="https://github.com/Rivers-ca/Chaos-research/tree/kolmogorov-dqn-results/kolmogorov/double_dqn/source">Execution code</a></footer>
+<script id="study-data" type="application/json">{"peak":{"heldout":{"dqn":{"completed":24,"total":24,"score":8.448808670043945,"zero":8.128884315490723,"effort":0.0036537717708333335,"duty":0.9954166666666666,"paired":{"mean":0.31992435455322266,"lower":0.19441917538642883,"upper":0.4596799612045288,"n":24},"mean_D":0.12589354813098907,"mean_literal_peak":9.085622787475586},"constant":{"completed":24,"total":24,"score":8.843704223632812,"zero":8.128884315490723,"effort":0.003653771770833333,"duty":1.0,"paired":{"mean":0.7148203253746033,"lower":0.5504010915756226,"upper":0.8750696778297424,"n":24},"mean_D":0.1352812498807907,"mean_literal_peak":9.464822769165039,"dqn_minus_baseline":{"mean":-0.3948959410190582,"lower":-0.5446169376373291,"upper":-0.2446403205394745,"n":24}},"random":{"completed":24,"total":24,"score":8.460833549499512,"zero":8.128884315490723,"effort":0.0036537717708333335,"duty":0.9954166666666666,"paired":{"mean":0.3319486081600189,"lower":0.16914919018745422,"upper":0.4839535057544708,"n":24},"mean_D":0.12818345427513123,"mean_literal_peak":9.100571632385254,"dqn_minus_baseline":{"mean":-0.012024243362247944,"lower":-0.21034705638885498,"upper":0.2005208134651184,"n":24}},"fine_step_prefix":{"completed":8,"total":8,"score":8.518094062805176,"zero":8.058591842651367,"effort":0.0037192990624999997,"duty":0.9925,"paired":{"mean":0.4595016837120056,"lower":0.30878347158432007,"upper":0.6131673455238342,"n":8},"mean_D":0.12485931813716888,"mean_literal_peak":9.146871566772461},"coarse_same_prefix":{"completed":8,"total":8,"score":8.31634521484375,"zero":8.009142875671387,"effort":0.003669028125,"duty":0.995625,"paired":{"mean":0.30720245838165283,"lower":0.16083002090454102,"upper":0.4808114767074585,"n":8},"mean_D":0.12370128184556961,"mean_literal_peak":8.962573051452637}},"confirmation":{"8111":{"completed":24,"total":24,"score":8.518556594848633,"zero":8.2029390335083,"effort":0.0037089197395833336,"duty":0.9954166666666666,"paired":{"mean":0.31561750173568726,"lower":0.16641482710838318,"upper":0.4751530587673187,"n":24},"mean_D":0.1207202672958374,"mean_literal_peak":9.142585754394531},"8112":{"completed":24,"total":24,"score":8.390546798706055,"zero":8.2029390335083,"effort":0.0033736551041666668,"duty":0.9952083333333334,"paired":{"mean":0.18760763108730316,"lower":0.07402634620666504,"upper":0.29961711168289185,"n":24},"mean_D":0.1175869032740593,"mean_literal_peak":9.023538589477539},"8113":{"completed":24,"total":24,"score":8.531107902526855,"zero":8.2029390335083,"effort":0.00355010359375,"duty":0.9771875,"paired":{"mean":0.32816818356513977,"lower":0.16098174452781677,"upper":0.4872417151927948,"n":24},"mean_D":0.12841299176216125,"mean_literal_peak":9.163521766662598}}},"dissipation":{"heldout":{"dqn":{"completed":56,"total":56,"score":0.13609333336353302,"zero":0.11429377645254135,"effort":0.003987174023437501,"duty":0.9984821428571429,"paired":{"mean":0.021799543872475624,"lower":0.017584998160600662,"upper":0.025836210697889328,"n":56},"mean_D":0.13609333336353302,"mean_literal_peak":9.377542495727539},"constant":{"completed":56,"total":56,"score":0.13627074658870697,"zero":0.11429377645254135,"effort":0.003987174023437501,"duty":1.0,"paired":{"mean":0.021976973861455917,"lower":0.016148239374160767,"upper":0.028145939111709595,"n":56},"mean_D":0.13627076148986816,"mean_literal_peak":9.507081031799316,"dqn_minus_baseline":{"mean":-0.00017743131320457906,"lower":-0.006572713144123554,"upper":0.005560628138482571,"n":56}},"random":{"completed":56,"total":56,"score":0.1355426013469696,"zero":0.11429377645254135,"effort":0.003987174023437501,"duty":0.9984821428571429,"paired":{"mean":0.021248821169137955,"lower":0.015511447563767433,"upper":0.027078868821263313,"n":56},"mean_D":0.1355426013469696,"mean_literal_peak":9.453544616699219,"dqn_minus_baseline":{"mean":0.0005507199093699455,"lower":-0.005047908518463373,"upper":0.0059255510568618774,"n":56}},"fine_step_prefix":{"completed":8,"total":8,"score":0.12950855493545532,"zero":0.11115510761737823,"effort":0.0040159538671875,"duty":0.9996875,"paired":{"mean":0.01835344359278679,"lower":0.00897929910570383,"upper":0.027645399793982506,"n":8},"mean_D":0.12950855493545532,"mean_literal_peak":9.26539134979248},"coarse_same_prefix":{"completed":8,"total":8,"score":0.13722121715545654,"zero":0.11040393263101578,"effort":0.003955928867187501,"duty":1.0,"paired":{"mean":0.026817284524440765,"lower":0.015550327487289906,"upper":0.038585904985666275,"n":8},"mean_D":0.13722121715545654,"mean_literal_peak":9.332671165466309}},"confirmation":{"8211":{"completed":56,"total":56,"score":0.13247287273406982,"zero":0.11752115190029144,"effort":0.0040590968359375005,"duty":0.9980803571428571,"paired":{"mean":0.014951718971133232,"lower":0.009920548647642136,"upper":0.019898567348718643,"n":56},"mean_D":0.13247287273406982,"mean_literal_peak":9.448507308959961},"8212":{"completed":56,"total":56,"score":0.13230015337467194,"zero":0.11752115190029144,"effort":0.00394101640625,"duty":0.9867857142857143,"paired":{"mean":0.01477899868041277,"lower":0.01029552984982729,"upper":0.019260164350271225,"n":56},"mean_D":0.13230015337467194,"mean_literal_peak":9.415525436401367},"8213":{"completed":56,"total":56,"score":0.1336585134267807,"zero":0.11752115190029144,"effort":0.0036416417187500006,"duty":0.9867410714285715,"paired":{"mean":0.016137346625328064,"lower":0.010809962637722492,"upper":0.021571330726146698,"n":56},"mean_D":0.1336585134267807,"mean_literal_peak":9.40250301361084}}},"low_occupancy":{"heldout":{"dqn":{"completed":104,"total":104,"score":0.617696153846154,"zero":0.4962576923076923,"effort":0.0038482950961538464,"duty":0.9952403846153847,"paired":{"mean":0.12143846153846154,"lower":0.09840752403846155,"upper":0.14447868990384616,"n":104},"mean_D":0.11032223701477051,"mean_literal_peak":8.629754066467285},"constant":{"completed":104,"total":104,"score":0.7913403846153846,"zero":0.4962576923076923,"effort":0.0038482950961538464,"duty":1.0,"paired":{"mean":0.2950826923076923,"lower":0.27015706730769234,"upper":0.31966058894230764,"n":104},"mean_D":0.10023751109838486,"mean_literal_peak":8.282208442687988,"dqn_minus_baseline":{"mean":-0.17364423076923077,"lower":-0.20012447115384618,"upper":-0.14660760817307694,"n":104}},"random":{"completed":104,"total":104,"score":0.6081139423076922,"zero":0.4962576923076923,"effort":0.0038482950961538464,"duty":0.9952403846153847,"paired":{"mean":0.11185625,"lower":0.08997486778846155,"upper":0.13387165865384612,"n":104},"mean_D":0.11074072122573853,"mean_literal_peak":8.610297203063965,"dqn_minus_baseline":{"mean":0.00958221153846154,"lower":-0.01536644230769231,"upper":0.0354982331730769,"n":104}},"fine_step_prefix":{"completed":8,"total":8,"score":0.583476875,"zero":0.4295625,"effort":0.0036457684375000004,"duty":0.9959375,"paired":{"mean":0.153914375,"lower":0.06570625,"upper":0.241329375,"n":8},"mean_D":0.11367308348417282,"mean_literal_peak":8.554506301879883},"coarse_same_prefix":{"completed":8,"total":8,"score":0.63331875,"zero":0.48630625,"effort":0.003771070625,"duty":0.99625,"paired":{"mean":0.1470125,"lower":0.03741171874999998,"upper":0.23329375,"n":8},"mean_D":0.10894931852817535,"mean_literal_peak":8.62336254119873}},"confirmation":{"8111":{"completed":104,"total":104,"score":0.6202875,"zero":0.495910576923077,"effort":0.0037619803004807686,"duty":0.9957451923076923,"paired":{"mean":0.12437692307692307,"lower":0.09873539663461538,"upper":0.14995195913461537,"n":104},"mean_D":0.11139184236526489,"mean_literal_peak":8.657421112060547},"8112":{"completed":104,"total":104,"score":0.6301408653846153,"zero":0.495910576923077,"effort":0.0037662513100961545,"duty":0.9752884615384615,"paired":{"mean":0.13423028846153845,"lower":0.11116561298076923,"upper":0.15731813701923075,"n":104},"mean_D":0.11044665426015854,"mean_literal_peak":8.662970542907715},"8113":{"completed":104,"total":104,"score":0.6628341346153847,"zero":0.495910576923077,"effort":0.0037380280168269235,"duty":0.9870432692307692,"paired":{"mean":0.1669235576923077,"lower":0.14301787259615387,"upper":0.19036211538461537,"n":104},"mean_D":0.107025645673275,"mean_literal_peak":8.594557762145996}}}}</script><script>
+const section = document.body.dataset.section;
+const byId = (id) => document.getElementById(id);
+const names = {low_occupancy:'Low-dissipation occupancy',peak:'Smooth peak vorticity',dissipation:'Mean dissipation'};
+const dataTag = byId('study-data');
+const data = dataTag ? JSON.parse(dataTag.textContent) : null;
+let objective = 'low_occupancy';
+
+function notation(task) {
+  const factor = task === 'low_occupancy' ? 100 : 1;
+  const digits = task === 'low_occupancy' ? 2 : task === 'peak' ? 3 : 5;
+  return {
+    factor, score: (v) => (v * factor).toFixed(digits) + (factor === 100 ? '%' : ''),
+    delta: (v) => (v < 0 ? '−' : v ? '+' : '') + (Math.abs(v) * factor).toFixed(digits),
+    unit: factor === 100 ? 'percentage points' : task === 'peak' ? 'smooth peak vorticity units' : 'dissipation units'
+  };
+}
+
+function forest(rows, task) {
+  const label = notation(task);
+  const endpoints = rows.flatMap(({interval}) => [interval.lower, interval.upper]).concat(0);
+  const minimum = Math.min(...endpoints), maximum = Math.max(...endpoints);
+  const pad = (maximum - minimum) * .085 || 1;
+  const lo = minimum - pad, hi = maximum + pad;
+  const px = (number) => 100 * (number-lo) / (hi-lo);
+  const groups = rows.map(({name, interval:d}) => {
+    const color = d.lower > 0 ? 'var(--good)' : d.upper < 0 ? 'var(--bad)' : '#6d6975';
+    const range = [d.lower,d.upper].map(label.delta).join(', ');
+    return '<div><div class="rowlabel"><span>' + name + '</span><strong>' + label.delta(d.mean) + ' [' + range + ']</strong></div><div aria-hidden="true" class="trace" style="--mark:' + color + '"><i class="zero" style="left:' + px(0) + '%"></i><i class="ci" style="left:' + px(d.lower) + '%;width:' + (px(d.upper)-px(d.lower)) + '%"></i><i class="pt" style="left:' + px(d.mean) + '%"></i></div></div>';
+  });
+  return '<div class="forests">' + groups.join('') + '</div><div class="axis" aria-hidden="true"><span>' + label.delta(lo) + '</span><span>' + label.delta(hi) + '</span></div>';
+}
+
+function toggleGroup(id, options, selected, action) {
+  const group = byId(id);
+  group.replaceChildren(...Object.entries(options).map(([key, title]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = title;
+    button.setAttribute('aria-pressed', String(key === selected));
+    button.addEventListener('click', () => {
+      for (const item of group.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item === button));
+      action(key);
+    });
+    return button;
+  }));
+}
+
+if (section === 'results') {
+  let view = 'heldout';
+  const evaluations = {heldout:'Locked held-out test',seeds:'Confirmation seeds',fine:'Fine-timestep check'};
+  const outlook = {
+    low_occupancy:'Occupancy cleared the 51% requirement, with mean-square control forcing below 0.005.',
+    peak:'The locked policy increased time-averaged smooth peak vorticity within the forcing budget.',
+    dissipation:'The drive-only refinement increased mean dissipation within the forcing budget.'
+  };
+  function render() {
+    const record = data[objective], label = notation(objective);
+    const full = record.heldout.dqn, fine = record.heldout.fine_step_prefix;
+    const outcome = view === 'fine' ? fine : full;
+    let arms = [{name:'Locked policy · n=' + full.total,interval:full.paired}];
+    if (view === 'fine') arms = [{name:'dt = 0.01 · same eight starts',interval:record.heldout.coarse_same_prefix.paired},{name:'dt = 0.001 · same eight starts',interval:fine.paired}];
+    if (view === 'seeds') arms = Object.entries(record.confirmation).map(([seed, arm]) => ({name:'Training seed ' + seed + ' · n=' + arm.total, interval:arm.paired}));
+    const metrics = view === 'seeds'
+      ? [['Independent training seeds',Object.keys(record.confirmation).length],['Qualified',Object.keys(record.confirmation).length],['Effort cap','0.005']]
+      : [['Uncontrolled',label.score(outcome.zero)],['Double DQN',label.score(outcome.score)],['Mean-square control forcing',outcome.effort.toFixed(5) + ' / 0.005']];
+    byId('readout').innerHTML = metrics.map(([title, v])=>'<div><strong>'+v+'</strong><span class="muted">'+title+'</span></div>').join('');
+    byId('meaning').textContent = view === 'fine' ? 'Descriptive check on eight fixed starts. The physical control cadence stays the same.' : view === 'seeds' ? 'Each seed was evaluated on confirmation starting fields before the held-out panel opened.' : outlook[objective];
+    byId('plot').innerHTML = forest(arms, objective);
+    byId('units').textContent = 'Paired bootstrap 95% intervals in ' + label.unit + '. The dashed line marks zero.';
+    byId('recorded').src = 'figures/' + objective + '_vorticity.png';
+    byId('recorded').alt = 'Recorded vorticity field snapshots for ' + names[objective].toLowerCase();
+    byId('figure-label').textContent = 'Recorded vorticity · ' + names[objective];
+  }
+  toggleGroup('objectives',names,objective,(key)=>{objective=key;render();});
+  toggleGroup('evaluations',evaluations,view,(key)=>{view=key;render();});
+  render();
+}
+
+if (section === 'baselines') {
+  const conclusions = {
+    low_occupancy:'At identical realized effort, constant mode-4 attenuation held the flow below the dissipation threshold longer than Double DQN.',
+    peak:'At identical realized effort, constant mode-4 amplification produced higher smooth peak vorticity than Double DQN.',
+    dissipation:'The two effort-matched comparisons have intervals that cross zero. These runs did not resolve a performance difference.'
+  };
+  function render() {
+    const {dqn,constant,random} = data[objective].heldout;
+    const label = notation(objective);
+    const table = [['Uncontrolled',dqn.zero,0],['Double DQN',dqn.score,dqn.effort],['Constant mode 4',constant.score,constant.effort],['Shuffled action timing',random.score,random.effort]];
+    byId('score-table').innerHTML = table.map(([name, score, effort]) => '<tr><th scope="row">'+name+'</th><td>'+label.score(score)+'</td><td>'+effort.toFixed(5)+'</td></tr>').join('');
+    byId('meaning').textContent = conclusions[objective];
+    byId('plot').innerHTML = forest([
+      {name:'Uncontrolled · n=' + dqn.total,interval:dqn.paired},
+      {name:'Constant mode 4 · n=' + dqn.total,interval:constant.dqn_minus_baseline},
+      {name:'Shuffled timing · n=' + dqn.total,interval:random.dqn_minus_baseline}
+    ],objective);
+    byId('units').textContent = 'Double DQN minus comparator in ' + label.unit + ', with paired bootstrap 95% intervals. Negative values favor the comparator.';
+  }
+  toggleGroup('objectives', names, objective, (key)=>{objective=key;render();});
+  render();
+}
+
+if (section === 'process') {
+  const stages = [
+    {name:'Solver and forcing', label:'Physical system', title:'How a command changes the flow',
+      intro:'The corrected HydroGym solver integrates a periodic 64 × 64 Kolmogorov flow at Re = 40 using RK4 / Crank–Nicolson.',
+      facts:['The background drive is a unit sine wave in mode 4.','A DQN action supplies four coefficients for modes 4–7. The solver applies their spatial sum in the streamwise direction.','The primary simulation timestep is 0.01. The fine-step check uses 0.001.']},
+    {name:'Train Double DQN', label:'Learning', title:'Learn an action from the observation',
+      intro:'A speed observation enters the trained policy. Its online network ranks the discrete action choices, including zero.',
+      facts:['Replay stores previous transitions. During training, the online network chooses the next action and the target network scores it.','Three tasks have separate rewards: smooth peak vorticity, mean dissipation, and time below the fixed dissipation threshold.','The discount timescale is one Lyapunov time. The locked policies hold each selected action for 0.5 flow-time units.']},
+    {name:'Select on development data', label:'Selection', title:'Make the choices before validation',
+      intro:'Training states fit the policies. A separate development set ranks candidates and estimates how many independent starts the confirmation will need.',
+      facts:['Targeted contrasts varied action dictionaries, effort penalties, observations, exploration, replay, or decision cadence.','The physical forcing cap is 0.005. For the occupancy objective, the fixed threshold is D < 0.107124 and the required occupancy is at least 51%.']},
+    {name:'Confirm across seeds', label:'Independent confirmation', title:'Qualify three independently trained policies',
+      intro:'Each seed had to satisfy the physical gates and show a positive lower bound on its paired 95% gain interval.',
+      facts:['Peak vorticity and occupancy qualified on their initial confirmation panels.','The initial dissipation candidate failed confirmation. One prespecified mode-4-only refinement qualified on fresh starts.']},
+    {name:'Lock and test', label:'Held-out evaluation', title:'Open the holdout after the policy lock',
+      intro:'The prespecified seed’s policy checksum was recorded after all three seeds qualified. Each locked policy was then tested on its own independent held-out panel.',
+      facts:['Each trajectory ran for 25 Lyapunov times. Panels used 24 peak, 56 dissipation, and 104 occupancy starts.','The DQN and all comparators share initial fields. Constant and shuffled action timing share the DQN’s realized per-start effort.']},
+    {name:'Check the timestep', label:'Numerical robustness', title:'Repeat the same starts at a finer timestep',
+      intro:'The first eight held-out starts per objective were evaluated at dt = 0.001 with the same physical action cadence and duration.',
+      facts:['Compare those eight starts at both timesteps. The full held-out panel and this descriptive check have different sample sizes.','The gain over uncontrolled remained positive on the fine-step subset for all three objectives.']}
+  ];
+  const list = byId('stages');
+  let current = 0;
+  function render(index) {
+    current = index;
+    const stage = stages[index];
+    Array.from(list.children).forEach((button, i) => button.setAttribute('aria-pressed',String(index===i)));
+    byId('stage-label').textContent = stage.label;
+    byId('stage-heading').textContent = stage.title;
+    byId('stage-intro').textContent = stage.intro;
+    byId('stage-facts').replaceChildren(...stage.facts.map(text => {
+      const li = document.createElement('li'); li.textContent = text; return li;
+    }));
+    byId('forcing-demo').hidden = index !== 0;
+  }
+  list.replaceChildren(...stages.map((stage,index)=>{
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = stage.name;
+    button.addEventListener('click',()=>render(index));
+    button.addEventListener('keydown',(event)=>{
+      const move = {ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[event.key];
+      if (!move) return;
+      event.preventDefault();
+      const next = (current + move + stages.length) % stages.length;
+      list.children[next].focus();
+      render(next);
+    });
+    return button;
+  }));
+  const slider = byId('a-four');
+  function draw() {
+    const a = Number(slider.value);
+    const curve = (gain) => Array.from({length:241},(_,i)=>(i===0?'M':'L')+(i*2).toFixed(1)+','+(61-42*gain*Math.sin(8*Math.PI*i/240)).toFixed(2)).join(' ');
+    byId('background-wave').setAttribute('d',curve(1));
+    byId('total-wave').setAttribute('d',curve(1+a));
+    byId('a-value').textContent = a.toFixed(3);
+    byId('drive-value').textContent = (1+a).toFixed(3);
+    byId('effort-value').textContent = (a*a/2).toFixed(5);
+  }
+  slider.addEventListener('input',draw);
+  draw();
+  render(0);
+}
+</script>
+</body></html>
