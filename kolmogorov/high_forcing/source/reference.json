@@ -1,0 +1,7 @@
+{
+  "definition": "RMS actuator coefficient norm, sqrt(mean_t(sum_k a_k^2)); spatial mean-square control force is mean_t(sum_k a_k^2)/2",
+  "verification": "The original local movies show the effort-matched mode-4 constants to three decimals. Upstream throttle_amplitude is sqrt(mean_a2). The mean-square targets were supplied by Rivers and their extra precision is unavailable from the movie labels.",
+  "dissipation": {"rms": 0.871, "mean_square": 0.75864, "movie": "T25p0_lam1p000_q-D_seed1.mp4", "sha256": "50ea4fbf3eb5545382b63aca7234c37042ea8b68260c12ed342d88ed6e8b9903"},
+  "peak": {"rms": 0.861, "mean_square": 0.74132, "movie": "T25p0_lam1p000_q-peak_seed1.mp4", "sha256": "19d35e472f4f457b89b7bf699a14b7e011e0422b1ccc40eff8947349d9b57899"},
+  "parameters_visible_in_films": {"modes": [4,5,6,7], "horizon_lyapunov_times": 25, "penalty": 1, "attractor_start_index": 1, "stride_solver_steps": 50, "Re": 40, "observations": "speed", "peak_reference": 10.6, "peak_softness": 1.61}
+}
