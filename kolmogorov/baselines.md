@@ -20,4 +20,4 @@ Positive values favor DQN. Brackets show paired bootstrap 95% confidence interva
 
 Constant mode-4 forcing achieved higher smooth peak vorticity and low-dissipation occupancy at the same effort. The dissipation comparison against constant forcing and all three comparisons against shuffled timing had intervals that spanned zero. Patrick’s BPTT controller was outside the final execution scope.
 
-[Exact results](results.json) · [Per-start data](heldout_per_start.csv) · [Results](results.md) · [Experiment plan and process](kolmogorov-plan.md)
+[Exact results](https://github.com/Rivers-ca/Chaos-research/blob/4a94e60de50a3fc2b7308d0bf29248e6cf4f0e66/kolmogorov/results.json) · [Per-start data](https://github.com/Rivers-ca/Chaos-research/blob/4a94e60de50a3fc2b7308d0bf29248e6cf4f0e66/kolmogorov/heldout_per_start.csv) · [Results](results.md) · [Experiment plan and process](kolmogorov-plan.md)
