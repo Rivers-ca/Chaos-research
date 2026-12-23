@@ -30,10 +30,10 @@ The same eight held-out starting fields per objective were evaluated at dt = 0.0
 
 ## Data, figures, and reproduction
 
-- [Exact aggregate outcomes, confirmation seeds, and fine-step checks](results.json)
-- [Held-out scores and effort by starting field](heldout_per_start.csv)
+- [Exact aggregate outcomes, confirmation seeds, and fine-step checks](https://github.com/Rivers-ca/Chaos-research/blob/4a94e60de50a3fc2b7308d0bf29248e6cf4f0e66/kolmogorov/results.json)
+- [Held-out scores and effort by starting field](https://github.com/Rivers-ca/Chaos-research/blob/4a94e60de50a3fc2b7308d0bf29248e6cf4f0e66/kolmogorov/heldout_per_start.csv)
 - [Experiment release with figures, animations, raw trajectories, and checkpoints](https://github.com/Rivers-ca/Chaos-research/releases/tag/kolmogorov-dqn-25tl-v1)
-- [Execution code and reproduction instructions](https://github.com/Rivers-ca/Chaos-research/tree/kolmogorov-dqn-results/kolmogorov/double_dqn)
+- [Execution code](double_dqn/source/) and [reproduction instructions](double_dqn/Reproduction.md)
 
 ![Peak vorticity, dissipation, and forcing for the peak-vorticity objective](https://github.com/Rivers-ca/Chaos-research/releases/download/kolmogorov-dqn-25tl-v1/peak_time_series.png)
 
