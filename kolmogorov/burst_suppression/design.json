@@ -1,0 +1,23 @@
+{
+  "id": "priority-dqn-dissipation-bursts",
+  "task": {"measure": "D", "kind": "below", "threshold": 0.2, "softness": 0.04},
+  "modes": ["4567", "567"],
+  "penalties": [0.01, 0.1, 1.0],
+  "training_seeds": [26122301, 26122302, 26122303],
+  "initial_exposure_solver_steps": 500000,
+  "diagnostic_horizon_TL": 4,
+  "policy_selection_horizon_TL": 25,
+  "confirmation_horizon_TL": 50,
+  "selection_attractor_rng": 503007,
+  "confirmation_attractor_rng": 503013,
+  "selection_starts": 16,
+  "confirmation_starts": 24,
+  "preburst_illustrative_index": 0,
+  "confirmation_illustrative_index": 0,
+  "effort_preference_physical_mean_square": 0.005,
+  "reference_bptt": {
+    "source": "https://github.com/pf0010/Chaos-Research/blob/main/kolmogorov/kolmogorov-plan.md",
+    "50_TL": {"4567_0.1": {"occupancy": 0.9997, "burst_onsets_per_TL": 0.0}, "4567_1.0": {"occupancy": 0.9996, "burst_onsets_per_TL": 0.0, "mean_actuator_norm": 0.019, "throttle_occupancy": 0.959}, "567_0.1": {"occupancy": 0.9988, "burst_onsets_per_TL": 0.002, "mean_actuator_norm": 0.036}, "567_1.0": {"occupancy": 0.9885, "burst_onsets_per_TL": 0.025}},
+    "uncontrolled_50_TL": {"occupancy": 0.939, "burst_onsets_per_TL": 0.078}
+  }
+}
