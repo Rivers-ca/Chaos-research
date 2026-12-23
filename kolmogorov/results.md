@@ -30,4 +30,4 @@ The descriptive check repeated the same eight held-out starts at dt = 0.01 and 0
 | Mean dissipation | +0.02682 [+0.01555, +0.03859] | +0.01835 [+0.00898, +0.02765] |
 | Low-dissipation occupancy | +14.70 pp [+3.74, +23.33] | +15.39 pp [+6.57, +24.13] |
 
-[Exact results](results.json) · [Per-start data](heldout_per_start.csv) · [Figures and animations](https://github.com/Rivers-ca/Chaos-research/releases/tag/kolmogorov-dqn-25tl-v1) · [Experiment plan and process](kolmogorov-plan.md) · [Baseline comparison](baselines.md)
+[Exact results](https://github.com/Rivers-ca/Chaos-research/blob/4a94e60de50a3fc2b7308d0bf29248e6cf4f0e66/kolmogorov/results.json) · [Per-start data](https://github.com/Rivers-ca/Chaos-research/blob/4a94e60de50a3fc2b7308d0bf29248e6cf4f0e66/kolmogorov/heldout_per_start.csv) · [Figures and animations](https://github.com/Rivers-ca/Chaos-research/releases/tag/kolmogorov-dqn-25tl-v1) · [Experiment plan and process](kolmogorov-plan.md) · [Baseline comparison](baselines.md)
