@@ -1,0 +1,1031 @@
+{
+  "dissipation": {
+    "rms_target": 0.870999425946998,
+    "arms": [
+      {
+        "config": {
+          "name": "lambda_0p10000",
+          "penalty": 0.1,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.6438478231430054,
+          "zero": 0.11533598601818085,
+          "effort": 3.8997951874999996,
+          "duty": 1.0,
+          "paired": {
+            "mean": 0.5285118818283081,
+            "lower": 0.515362560749054,
+            "upper": 0.541548490524292,
+            "n": 16
+          },
+          "mean_D": 0.6438478231430054,
+          "mean_literal_peak": 24.688337326049805,
+          "rms_action": 2.7927746731521323,
+          "mean_square_action": 7.799590374999999,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 2.8,
+          "max_abs_coefficient": 1.9798989873223327,
+          "mean_mode_coefficients": [
+            1.3854491420969695,
+            1.3949274914272385,
+            1.38379749391088,
+            1.391303124999834
+          ],
+          "fraction_multimode": 1.0
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_0p35000",
+          "penalty": 0.35,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.23247165977954865,
+          "zero": 0.11533598601818085,
+          "effort": 0.21195588718750002,
+          "duty": 0.97015625,
+          "paired": {
+            "mean": 0.1171356737613678,
+            "lower": 0.10281044989824295,
+            "upper": 0.13188011944293976,
+            "n": 16
+          },
+          "mean_D": 0.23247165977954865,
+          "mean_literal_peak": 12.21375560760498,
+          "rms_action": 0.65108507460623,
+          "mean_square_action": 0.42391177437500005,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.05,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.5564299881872955,
+            0.061358172322075646,
+            0.018115799825472758,
+            0.002636930689979972
+          ],
+          "fraction_multimode": 0.17125
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_0p75000",
+          "penalty": 0.75,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.12286745756864548,
+          "zero": 0.11533598601818085,
+          "effort": 0.00666398875,
+          "duty": 0.039375,
+          "paired": {
+            "mean": 0.007531467825174332,
+            "lower": 6.854401726741344e-05,
+            "upper": 0.01498795673251152,
+            "n": 16
+          },
+          "mean_D": 0.12286745756864548,
+          "mean_literal_peak": 8.850519180297852,
+          "rms_action": 0.11544686006990403,
+          "mean_square_action": 0.0133279775,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 0.0,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.00476618699848942,
+            -0.00015488160652337796,
+            -0.003970124455216533,
+            4.709246411078234e-05
+          ],
+          "fraction_multimode": 0.0340625
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_1p00000",
+          "penalty": 1.0,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.1452411413192749,
+          "zero": 0.11533598601818085,
+          "effort": 0.038775486250000005,
+          "duty": 0.9240625,
+          "paired": {
+            "mean": 0.029905162751674652,
+            "lower": 0.02519603818655014,
+            "upper": 0.03480060398578644,
+            "n": 16
+          },
+          "mean_D": 0.1452411562204361,
+          "mean_literal_peak": 9.772647857666016,
+          "rms_action": 0.2784797524058078,
+          "mean_square_action": 0.07755097250000001,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 0.28,
+          "max_abs_coefficient": 1.4255272708720796,
+          "mean_mode_coefficients": [
+            0.13000327903316303,
+            -0.12334944886391622,
+            0.118202103856838,
+            -0.12084236647704548
+          ],
+          "fraction_multimode": 0.913125
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_1p60000",
+          "penalty": 1.6,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.12336458265781403,
+          "zero": 0.11533598601818085,
+          "effort": 0.008207682812499999,
+          "duty": 0.019375,
+          "paired": {
+            "mean": 0.008028590120375156,
+            "lower": 0.003072978463023901,
+            "upper": 0.013800948858261108,
+            "n": 16
+          },
+          "mean_D": 0.12336457520723343,
+          "mean_literal_peak": 8.86651611328125,
+          "rms_action": 0.12812246338952432,
+          "mean_square_action": 0.016415365624999997,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 0.0,
+          "max_abs_coefficient": 1.9798989873223327,
+          "mean_mode_coefficients": [
+            0.005307381173110729,
+            0.0007488857317998489,
+            -0.0015618808606347153,
+            -0.001426804605993096
+          ],
+          "fraction_multimode": 0.01328125
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_3p00000",
+          "penalty": 3.0,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.1194363534450531,
+          "zero": 0.11533598601818085,
+          "effort": 0.0009263090625,
+          "duty": 0.01171875,
+          "paired": {
+            "mean": 0.0041003660298883915,
+            "lower": -0.0037045904900878668,
+            "upper": 0.012690375559031963,
+            "n": 16
+          },
+          "mean_D": 0.1194363534450531,
+          "mean_literal_peak": 8.94115924835205,
+          "rms_action": 0.043042050659790825,
+          "mean_square_action": 0.001852618125,
+          "max_action_norm": 2.016,
+          "p95_action_norm": 0.0,
+          "max_abs_coefficient": 1.4255272708720796,
+          "mean_mode_coefficients": [
+            0.0029869463378121436,
+            9.765625000000002e-05,
+            6.859690664617711e-05,
+            -0.00012320580775067392
+          ],
+          "fraction_multimode": 0.0021875
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_0p18708",
+          "penalty": 0.18708,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.36125147342681885,
+          "zero": 0.11533598601818085,
+          "effort": 1.3408784515625,
+          "duty": 0.93515625,
+          "paired": {
+            "mean": 0.2459155023097992,
+            "lower": 0.22566771507263184,
+            "upper": 0.2655264139175415,
+            "n": 16
+          },
+          "mean_D": 0.36125150322914124,
+          "mean_literal_peak": 17.033668518066406,
+          "rms_action": 1.6376070661562865,
+          "mean_square_action": 2.681756903125,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 2.016,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.6140228664771743,
+            0.5648861442516248,
+            0.6582201712048582,
+            0.5133690810632007
+          ],
+          "fraction_multimode": 0.83171875
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_0p25589",
+          "penalty": 0.25589,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.27121490240097046,
+          "zero": 0.11533598601818085,
+          "effort": 0.4267140959375,
+          "duty": 0.8065625,
+          "paired": {
+            "mean": 0.1558789312839508,
+            "lower": 0.14299747347831726,
+            "upper": 0.16928957402706146,
+            "n": 16
+          },
+          "mean_D": 0.27121493220329285,
+          "mean_literal_peak": 13.100275993347168,
+          "rms_action": 0.9238117729683899,
+          "mean_square_action": 0.853428191875,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.2,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.7018646298257587,
+            0.022102889965942535,
+            0.02566931928513844,
+            0.007365751555889482
+          ],
+          "fraction_multimode": 0.24203125
+        }
+      }
+    ],
+    "selected": {
+      "config": {
+        "name": "lambda_0p25589",
+        "penalty": 0.25589,
+        "amplitude": 2.8,
+        "epsilon": 0.72,
+        "capacity": 32000,
+        "obs": "speed",
+        "interval": 0.5
+      },
+      "metrics": {
+        "completed": 16,
+        "total": 16,
+        "score": 0.27121490240097046,
+        "zero": 0.11533598601818085,
+        "effort": 0.4267140959375,
+        "duty": 0.8065625,
+        "paired": {
+          "mean": 0.1558789312839508,
+          "lower": 0.14299747347831726,
+          "upper": 0.16928957402706146,
+          "n": 16
+        },
+        "mean_D": 0.27121493220329285,
+        "mean_literal_peak": 13.100275993347168,
+        "rms_action": 0.9238117729683899,
+        "mean_square_action": 0.853428191875,
+        "max_action_norm": 2.8,
+        "p95_action_norm": 1.2,
+        "max_abs_coefficient": 2.8,
+        "mean_mode_coefficients": [
+          0.7018646298257587,
+          0.022102889965942535,
+          0.02566931928513844,
+          0.007365751555889482
+        ],
+        "fraction_multimode": 0.24203125
+      }
+    },
+    "closest": {
+      "config": {
+        "name": "lambda_0p25589",
+        "penalty": 0.25589,
+        "amplitude": 2.8,
+        "epsilon": 0.72,
+        "capacity": 32000,
+        "obs": "speed",
+        "interval": 0.5
+      },
+      "metrics": {
+        "completed": 16,
+        "total": 16,
+        "score": 0.27121490240097046,
+        "zero": 0.11533598601818085,
+        "effort": 0.4267140959375,
+        "duty": 0.8065625,
+        "paired": {
+          "mean": 0.1558789312839508,
+          "lower": 0.14299747347831726,
+          "upper": 0.16928957402706146,
+          "n": 16
+        },
+        "mean_D": 0.27121493220329285,
+        "mean_literal_peak": 13.100275993347168,
+        "rms_action": 0.9238117729683899,
+        "mean_square_action": 0.853428191875,
+        "max_action_norm": 2.8,
+        "p95_action_norm": 1.2,
+        "max_abs_coefficient": 2.8,
+        "mean_mode_coefficients": [
+          0.7018646298257587,
+          0.022102889965942535,
+          0.02566931928513844,
+          0.007365751555889482
+        ],
+        "fraction_multimode": 0.24203125
+      }
+    },
+    "outcome": {
+      "state": "independent RMS/stability gate not met",
+      "confirmation": {
+        "9331": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.28424572944641113,
+          "zero": 0.11139926314353943,
+          "effort": 0.5131488496875001,
+          "duty": 0.9965625,
+          "paired": {
+            "mean": 0.1728464663028717,
+            "lower": 0.15949827432632446,
+            "upper": 0.18671110272407532,
+            "n": 16
+          },
+          "mean_D": 0.2842457592487335,
+          "mean_literal_peak": 13.585685729980469,
+          "rms_action": 1.013063521885474,
+          "mean_square_action": 1.0262976993750001,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.2,
+          "max_abs_coefficient": 1.9798989873223327,
+          "mean_mode_coefficients": [
+            0.7533346133640845,
+            0.028023951160864605,
+            -0.09698381218775126,
+            0.07703979206686509
+          ],
+          "fraction_multimode": 0.42546875
+        },
+        "9332": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.30692315101623535,
+          "zero": 0.11139926314353943,
+          "effort": 0.49389503250000005,
+          "duty": 0.99953125,
+          "paired": {
+            "mean": 0.19552387297153473,
+            "lower": 0.18751844763755798,
+            "upper": 0.2040959894657135,
+            "n": 16
+          },
+          "mean_D": 0.30692315101623535,
+          "mean_literal_peak": 13.89417839050293,
+          "rms_action": 0.9938762825422489,
+          "mean_square_action": 0.9877900650000001,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.2,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.8731925796960773,
+            0.03682281081776373,
+            -0.004627587304554195,
+            -0.14271802582135215
+          ],
+          "fraction_multimode": 0.3053125
+        },
+        "9333": {
+          "completed": 16,
+          "total": 16,
+          "score": 0.28121209144592285,
+          "zero": 0.11139926314353943,
+          "effort": 0.4755608893750001,
+          "duty": 0.99890625,
+          "paired": {
+            "mean": 0.16981282830238342,
+            "lower": 0.16213199496269226,
+            "upper": 0.17837153375148773,
+            "n": 16
+          },
+          "mean_D": 0.28121212124824524,
+          "mean_literal_peak": 13.528974533081055,
+          "rms_action": 0.9752547250590484,
+          "mean_square_action": 0.9511217787500001,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.2,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.8079701659733296,
+            -0.14293123999893503,
+            -0.011101158205708424,
+            0.011969814983751645
+          ],
+          "fraction_multimode": 0.245
+        }
+      }
+    }
+  },
+  "peak": {
+    "rms_target": 0.8609994192797112,
+    "arms": [
+      {
+        "config": {
+          "name": "lambda_0p10000",
+          "penalty": 0.1,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 14.329201698303223,
+          "zero": 8.16463851928711,
+          "effort": 0.6992745237499999,
+          "duty": 0.985,
+          "paired": {
+            "mean": 6.16456413269043,
+            "lower": 5.730215072631836,
+            "upper": 6.649247646331787,
+            "n": 16
+          },
+          "mean_D": 0.2848091721534729,
+          "mean_literal_peak": 14.83004093170166,
+          "rms_action": 1.1826026583345735,
+          "mean_square_action": 1.3985490474999998,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.2,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.4963502060809516,
+            0.40967521907729787,
+            0.46076740603996846,
+            0.5273483655534718
+          ],
+          "fraction_multimode": 0.9515625
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_0p35000",
+          "penalty": 0.35,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 10.407727241516113,
+          "zero": 8.16463851928711,
+          "effort": 0.1002246328125,
+          "duty": 0.9971875,
+          "paired": {
+            "mean": 2.243089437484741,
+            "lower": 2.0667202472686768,
+            "upper": 2.4294066429138184,
+            "n": 16
+          },
+          "mean_D": 0.18560828268527985,
+          "mean_literal_peak": 10.996626853942871,
+          "rms_action": 0.4477156079756434,
+          "mean_square_action": 0.200449265625,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 0.5599999999999999,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.29615530225083814,
+            0.0003356313132923541,
+            0.09715028120256976,
+            -0.19825615188888382
+          ],
+          "fraction_multimode": 0.996875
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_0p75000",
+          "penalty": 0.75,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 9.800509452819824,
+          "zero": 8.16463851928711,
+          "effort": 0.04204200000000001,
+          "duty": 0.99515625,
+          "paired": {
+            "mean": 1.635871410369873,
+            "lower": 1.4562581777572632,
+            "upper": 1.8156288862228394,
+            "n": 16
+          },
+          "mean_D": 0.16394218802452087,
+          "mean_literal_peak": 10.401089668273926,
+          "rms_action": 0.28997241248091177,
+          "mean_square_action": 0.08408400000000002,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 0.27999999999999997,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.1959428201365138,
+            -0.0005431218433538229,
+            -0.00044591698179984886,
+            -0.1963806973477604
+          ],
+          "fraction_multimode": 0.994375
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_1p00000",
+          "penalty": 1.0,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 9.683830261230469,
+          "zero": 8.16463851928711,
+          "effort": 0.03891825000000001,
+          "duty": 0.99234375,
+          "paired": {
+            "mean": 1.5191926956176758,
+            "lower": 1.3815518617630005,
+            "upper": 1.659489393234253,
+            "n": 16
+          },
+          "mean_D": 0.15425024926662445,
+          "mean_literal_peak": 10.287776947021484,
+          "rms_action": 0.2789919353673149,
+          "mean_square_action": 0.07783650000000002,
+          "max_action_norm": 0.5599999999999999,
+          "p95_action_norm": 0.27999999999999997,
+          "max_abs_coefficient": 0.3959797974644666,
+          "mean_mode_coefficients": [
+            0.19623094829315998,
+            0.00021875000000000006,
+            0.19621282644980617,
+            0.00015687815664617715
+          ],
+          "fraction_multimode": 0.9921875
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_1p60000",
+          "penalty": 1.6,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 8.16688346862793,
+          "zero": 8.16463851928711,
+          "effort": 0.001182125,
+          "duty": 0.0296875,
+          "paired": {
+            "mean": 0.002245396375656128,
+            "lower": -0.12460865080356598,
+            "upper": 0.10507340729236603,
+            "n": 16
+          },
+          "mean_D": 0.11875259131193161,
+          "mean_literal_peak": 8.816604614257812,
+          "rms_action": 0.048623553963074315,
+          "mean_square_action": 0.00236425,
+          "max_action_norm": 0.56,
+          "p95_action_norm": 0.0,
+          "max_abs_coefficient": 0.28,
+          "mean_mode_coefficients": [
+            0.004179035668507505,
+            -0.0025231313132923587,
+            0.002477182765030738,
+            0.0022862594699385344
+          ],
+          "fraction_multimode": 0.0278125
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_3p00000",
+          "penalty": 3.0,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 8.20163345336914,
+          "zero": 8.16463851928711,
+          "effort": 4.9e-05,
+          "duty": 0.00125,
+          "paired": {
+            "mean": 0.03699523210525513,
+            "lower": -0.08258094638586044,
+            "upper": 0.15927362442016602,
+            "n": 16
+          },
+          "mean_D": 0.11746242642402649,
+          "mean_literal_peak": 8.844404220581055,
+          "rms_action": 0.009899494936611665,
+          "mean_square_action": 9.8e-05,
+          "max_action_norm": 0.28,
+          "p95_action_norm": 0.0,
+          "max_abs_coefficient": 0.1979898987322333,
+          "mean_mode_coefficients": [
+            0.0001493718433538229,
+            8.750000000000001e-05,
+            -8.750000000000001e-05,
+            -8.750000000000001e-05
+          ],
+          "fraction_multimode": 0.00125
+        }
+      },
+      {
+        "config": {
+          "name": "lambda_0p18708",
+          "penalty": 0.18708,
+          "amplitude": 2.8,
+          "epsilon": 0.72,
+          "capacity": 32000,
+          "obs": "speed",
+          "interval": 0.5
+        },
+        "metrics": {
+          "completed": 16,
+          "total": 16,
+          "score": 11.422420501708984,
+          "zero": 8.16463851928711,
+          "effort": 0.31566980468750006,
+          "duty": 0.87578125,
+          "paired": {
+            "mean": 3.257782459259033,
+            "lower": 3.0280470848083496,
+            "upper": 3.4967782497406006,
+            "n": 16
+          },
+          "mean_D": 0.21036294102668762,
+          "mean_literal_peak": 11.990723609924316,
+          "rms_action": 0.7945688197852973,
+          "mean_square_action": 0.6313396093750001,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 0.9,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.35186188153365383,
+            -0.26862289930379896,
+            -0.3415598196185236,
+            -0.30805674827354806
+          ],
+          "fraction_multimode": 0.8609375
+        }
+      }
+    ],
+    "selected": {
+      "config": {
+        "name": "lambda_0p18708",
+        "penalty": 0.18708,
+        "amplitude": 2.8,
+        "epsilon": 0.72,
+        "capacity": 32000,
+        "obs": "speed",
+        "interval": 0.5
+      },
+      "metrics": {
+        "completed": 16,
+        "total": 16,
+        "score": 11.422420501708984,
+        "zero": 8.16463851928711,
+        "effort": 0.31566980468750006,
+        "duty": 0.87578125,
+        "paired": {
+          "mean": 3.257782459259033,
+          "lower": 3.0280470848083496,
+          "upper": 3.4967782497406006,
+          "n": 16
+        },
+        "mean_D": 0.21036294102668762,
+        "mean_literal_peak": 11.990723609924316,
+        "rms_action": 0.7945688197852973,
+        "mean_square_action": 0.6313396093750001,
+        "max_action_norm": 2.8,
+        "p95_action_norm": 0.9,
+        "max_abs_coefficient": 2.8,
+        "mean_mode_coefficients": [
+          0.35186188153365383,
+          -0.26862289930379896,
+          -0.3415598196185236,
+          -0.30805674827354806
+        ],
+        "fraction_multimode": 0.8609375
+      }
+    },
+    "closest": {
+      "config": {
+        "name": "lambda_0p18708",
+        "penalty": 0.18708,
+        "amplitude": 2.8,
+        "epsilon": 0.72,
+        "capacity": 32000,
+        "obs": "speed",
+        "interval": 0.5
+      },
+      "metrics": {
+        "completed": 16,
+        "total": 16,
+        "score": 11.422420501708984,
+        "zero": 8.16463851928711,
+        "effort": 0.31566980468750006,
+        "duty": 0.87578125,
+        "paired": {
+          "mean": 3.257782459259033,
+          "lower": 3.0280470848083496,
+          "upper": 3.4967782497406006,
+          "n": 16
+        },
+        "mean_D": 0.21036294102668762,
+        "mean_literal_peak": 11.990723609924316,
+        "rms_action": 0.7945688197852973,
+        "mean_square_action": 0.6313396093750001,
+        "max_action_norm": 2.8,
+        "p95_action_norm": 0.9,
+        "max_abs_coefficient": 2.8,
+        "mean_mode_coefficients": [
+          0.35186188153365383,
+          -0.26862289930379896,
+          -0.3415598196185236,
+          -0.30805674827354806
+        ],
+        "fraction_multimode": 0.8609375
+      }
+    },
+    "outcome": {
+      "state": "held-out evaluation complete",
+      "target_met": true,
+      "rms_target": 0.8609994192797112,
+      "confirmation": {
+        "9341": {
+          "completed": 16,
+          "total": 16,
+          "score": 12.508628845214844,
+          "zero": 8.192663192749023,
+          "effort": 0.3580137625000001,
+          "duty": 1.0,
+          "paired": {
+            "mean": 4.315965175628662,
+            "lower": 4.076688289642334,
+            "upper": 4.544070720672607,
+            "n": 16
+          },
+          "mean_D": 0.25674229860305786,
+          "mean_literal_peak": 13.054966926574707,
+          "rms_action": 0.846184096399832,
+          "mean_square_action": 0.7160275250000002,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.05,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.6152151570234993,
+            0.1261450399787789,
+            0.1596711179744187,
+            -0.1481412615042268
+          ],
+          "fraction_multimode": 0.50640625
+        },
+        "9342": {
+          "completed": 16,
+          "total": 16,
+          "score": 11.931632041931152,
+          "zero": 8.192663192749023,
+          "effort": 0.30398559125,
+          "duty": 0.99015625,
+          "paired": {
+            "mean": 3.738968849182129,
+            "lower": 3.480966091156006,
+            "upper": 4.000547885894775,
+            "n": 16
+          },
+          "mean_D": 0.26398804783821106,
+          "mean_literal_peak": 12.50346565246582,
+          "rms_action": 0.779725068533775,
+          "mean_square_action": 0.6079711825,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.05,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.6023013463747557,
+            0.003879567763526427,
+            0.09750446586631074,
+            -0.03148370904786733
+          ],
+          "fraction_multimode": 0.27421875
+        },
+        "9343": {
+          "completed": 16,
+          "total": 16,
+          "score": 12.17017936706543,
+          "zero": 8.192663192749023,
+          "effort": 0.3274735746875,
+          "duty": 0.99875,
+          "paired": {
+            "mean": 3.9775166511535645,
+            "lower": 3.7503278255462646,
+            "upper": 4.18620491027832,
+            "n": 16
+          },
+          "mean_D": 0.24099375307559967,
+          "mean_literal_peak": 12.720733642578125,
+          "rms_action": 0.8092880509280982,
+          "mean_square_action": 0.654947149375,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.2,
+          "max_abs_coefficient": 1.9798989873223327,
+          "mean_mode_coefficients": [
+            0.46397681226493487,
+            -0.19779259592582826,
+            -0.08322336497855129,
+            -0.1246850819254478
+          ],
+          "fraction_multimode": 0.97484375
+        }
+      },
+      "heldout": {
+        "dqn": {
+          "completed": 24,
+          "total": 24,
+          "score": 12.393954277038574,
+          "zero": 8.219736099243164,
+          "effort": 0.3629896887500001,
+          "duty": 1.0,
+          "paired": {
+            "mean": 4.174219131469727,
+            "lower": 4.00412130355835,
+            "upper": 4.35978889465332,
+            "n": 24
+          },
+          "mean_D": 0.25269177556037903,
+          "mean_literal_peak": 12.93964958190918,
+          "rms_action": 0.8520442344737744,
+          "mean_square_action": 0.7259793775000002,
+          "max_action_norm": 2.8,
+          "p95_action_norm": 1.05,
+          "max_abs_coefficient": 2.8,
+          "mean_mode_coefficients": [
+            0.6002782451772903,
+            0.12619727446044787,
+            0.17403645768379386,
+            -0.1496212344742898
+          ],
+          "fraction_multimode": 0.5421875
+        },
+        "low": {
+          "completed": 24,
+          "total": 24,
+          "score": 8.466891288757324,
+          "zero": 8.219736099243164,
+          "effort": 0.003647144010416667,
+          "duty": 0.9977083333333333,
+          "paired": {
+            "mean": 0.24715562164783478,
+            "lower": 0.09910629689693451,
+            "upper": 0.4020575284957886,
+            "n": 24
+          },
+          "mean_D": 0.12198197096586227,
+          "mean_literal_peak": 9.095948219299316,
+          "rms_action": 0.08540660408208099,
+          "mean_square_action": 0.007294288020833334,
+          "max_action_norm": 0.098,
+          "p95_action_norm": 0.098,
+          "max_abs_coefficient": 0.098,
+          "mean_mode_coefficients": [
+            0.029171111971926133,
+            0.003983769669519155,
+            0.008601838481748792,
+            0.003455054974268467
+          ],
+          "fraction_multimode": 0.7108333333333333
+        },
+        "dqn_minus_low": {
+          "mean": 3.927063226699829,
+          "lower": 3.7263755798339844,
+          "upper": 4.159085273742676,
+          "n": 24
+        },
+        "constant": {
+          "completed": 24,
+          "total": 24,
+          "score": 13.046664237976074,
+          "zero": 8.219736099243164,
+          "effort": 0.36298968875000015,
+          "duty": 1.0,
+          "paired": {
+            "mean": 4.826927661895752,
+            "lower": 4.600638389587402,
+            "upper": 5.061607360839844,
+            "n": 24
+          },
+          "mean_D": 0.2977144420146942,
+          "mean_literal_peak": 13.59074878692627,
+          "rms_action": 0.8520442344737744,
+          "mean_square_action": 0.7259793775000003,
+          "max_action_norm": 0.9144765551942817,
+          "p95_action_norm": 0.8940729891904801,
+          "max_abs_coefficient": 0.9144765551942817,
+          "mean_mode_coefficients": [
+            0.8515458704900223,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "fraction_multimode": 0.0
+        },
+        "dqn_minus_constant": {
+          "mean": -0.6527089476585388,
+          "lower": -0.9054736495018005,
+          "upper": -0.3978753089904785,
+          "n": 24
+        }
+      }
+    }
+  }
+}
