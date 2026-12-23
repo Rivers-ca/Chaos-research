@@ -24,9 +24,9 @@ The experiment transfers the existing Double DQN controller from Lorenz to Kolmo
 |---|---|
 | [results.md](results.md) | Held-out scores, confirmation seeds, and timestep checks |
 | [baselines.md](baselines.md) | Matched-effort arms and paired differences |
-| [results.json](results.json) | Exact aggregate statistics for the three successful policies |
-| [heldout_per_start.csv](heldout_per_start.csv) | Scores and forcing effort by starting field |
-| [Execution code](https://github.com/Rivers-ca/Chaos-research/tree/kolmogorov-dqn-results/kolmogorov/double_dqn/source) | Double DQN, execution drivers, audit, and plotting code |
+| [results.json](https://github.com/Rivers-ca/Chaos-research/blob/4a94e60de50a3fc2b7308d0bf29248e6cf4f0e66/kolmogorov/results.json) | Exact aggregate statistics for the three successful policies |
+| [heldout_per_start.csv](https://github.com/Rivers-ca/Chaos-research/blob/4a94e60de50a3fc2b7308d0bf29248e6cf4f0e66/kolmogorov/heldout_per_start.csv) | Scores and forcing effort by starting field |
+| [Execution code](double_dqn/source/) | Double DQN, execution drivers, audit, and plotting code |
 | [Release](https://github.com/Rivers-ca/Chaos-research/releases/tag/kolmogorov-dqn-25tl-v1) | Raw trajectories, checkpoints, figures, and animations |
 
 ## Design
@@ -51,4 +51,4 @@ The evaluation ceiling is 0.005 mean-square control forcing. The steady mode-4 a
 
 ## Verification
 
-Recorded checks include the policy lock and checksum, independent confirmation and held-out starts, exact per-start effort matching, paired confidence intervals, and the finer-timestep rerun. [Reproduction instructions](https://github.com/Rivers-ca/Chaos-research/blob/kolmogorov-dqn-results/kolmogorov/double_dqn/Reproduction.md)
+Recorded checks include the policy lock and checksum, independent confirmation and held-out starts, exact per-start effort matching, paired confidence intervals, and the finer-timestep rerun. [Reproduction instructions](double_dqn/Reproduction.md)
