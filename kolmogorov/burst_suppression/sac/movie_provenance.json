@@ -1,0 +1,146 @@
+[
+  {
+    "case": "teacher",
+    "development_start": 2,
+    "frames": 65,
+    "effort": [
+      0.0029835089589862474,
+      0.0,
+      0.002983508958986248
+    ],
+    "n_panel_starts": 16,
+    "panel_flat_minus_active": {
+      "mean": 0.3398285358697176,
+      "ci95": [
+        0.11365199974724088,
+        0.5952879481500478
+      ]
+    },
+    "source": "teacher_sac_567/teacher_development",
+    "replay_checks": [
+      {
+        "max_dissipation_error": 1.4901161193847656e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      },
+      {
+        "max_dissipation_error": 5.364418029785156e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      },
+      {
+        "max_dissipation_error": 3.2782554626464844e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      }
+    ]
+  },
+  {
+    "case": "history_sac_250k",
+    "development_start": 0,
+    "frames": 65,
+    "effort": [
+      0.0008963332730851567,
+      0.0,
+      0.0008963332730851568
+    ],
+    "n_panel_starts": 16,
+    "panel_flat_minus_active": {
+      "mean": 0.18196792824752625,
+      "ci95": [
+        0.014492283013183591,
+        0.3999614720349657
+      ]
+    },
+    "source": "teacher_sac_567_history/development/step_0250000",
+    "replay_checks": [
+      {
+        "max_dissipation_error": 4.76837158203125e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      },
+      {
+        "max_dissipation_error": 5.066394805908203e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      },
+      {
+        "max_dissipation_error": 5.364418029785156e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      }
+    ]
+  },
+  {
+    "case": "history_sac_750k",
+    "development_start": 0,
+    "frames": 65,
+    "effort": [
+      0.00024849124359561237,
+      0.0,
+      0.0002484912435956124
+    ],
+    "n_panel_starts": 16,
+    "panel_flat_minus_active": {
+      "mean": 0.21753001862950622,
+      "ci95": [
+        0.025799200524808857,
+        0.42725977084063915
+      ]
+    },
+    "source": "teacher_sac_567_history/development/step_0750000",
+    "replay_checks": [
+      {
+        "max_dissipation_error": 5.066394805908203e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      },
+      {
+        "max_dissipation_error": 5.066394805908203e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      },
+      {
+        "max_dissipation_error": 5.066394805908203e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      }
+    ]
+  },
+  {
+    "case": "history_sac_1000k",
+    "development_start": 0,
+    "frames": 65,
+    "effort": [
+      0.00042739138904963534,
+      0.0,
+      0.0004273913890496354
+    ],
+    "n_panel_starts": 16,
+    "panel_flat_minus_active": {
+      "mean": 0.2653712330479175,
+      "ci95": [
+        0.07140818663584067,
+        0.4808063371240626
+      ]
+    },
+    "source": "teacher_sac_567_history/development/step_1000000",
+    "replay_checks": [
+      {
+        "max_dissipation_error": 5.662441253662109e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      },
+      {
+        "max_dissipation_error": 5.066394805908203e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      },
+      {
+        "max_dissipation_error": 4.76837158203125e-07,
+        "max_spectral_error": 0.0,
+        "replay_lanes": 1
+      }
+    ]
+  }
+]
